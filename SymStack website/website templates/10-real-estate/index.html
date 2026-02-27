@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stratum Properties — Luxury Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #000000;
+      --dim-grey: #66666e;
+      --rosy-granite: #9999a1;
+      --alabaster: #e6e6e9;
+      --platinum: #f4f4f6;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--platinum);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.5rem 4rem;
+      background: var(--platinum);
+      border-bottom: 1px solid var(--alabaster);
+    }
+    .logo {
+      font-family: 'Cormorant', serif;
+      font-size: 1.4rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;
+      color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--black); }
+    .nav-right { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-tel {
+      font-size: 0.7rem; font-weight: 600; color: var(--dim-grey); letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+    .nav-contact {
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500;
+      padding: 0.6rem 1.5rem; border: 1px solid var(--black);
+      color: var(--black); text-decoration: none; transition: all 0.25s;
+    }
+    .nav-contact:hover { background: var(--black); color: var(--platinum); }
+
+    /* HERO */
+    .hero {
+      padding-top: 80px;
+      position: relative; overflow: hidden;
+      min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 4rem 6rem 4rem;
+      z-index: 1;
+    }
+    .hero-breadcrumb {
+      font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--rosy-granite); margin-bottom: 2.5rem;
+    }
+    .hero-title {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(2.5rem, 5vw, 5.5rem);
+      font-weight: 300; line-height: 1.05; letter-spacing: -0.01em;
+      margin-bottom: 2rem;
+    }
+    .hero-title em { font-style: italic; display: block; }
+    .hero-desc {
+      font-size: 0.875rem; font-weight: 300; line-height: 1.85;
+      color: var(--dim-grey); max-width: 44ch; margin-bottom: 3rem;
+    }
+    .hero-cta { display: flex; gap: 1rem; }
+    .btn-dark {
+      display: inline-block; padding: 0.9rem 2.2rem;
+      background: var(--black); color: var(--platinum);
+      font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .btn-dark:hover { opacity: 0.85; }
+    .btn-border {
+      display: inline-block; padding: 0.9rem 2rem;
+      border: 1px solid var(--alabaster); color: var(--dim-grey);
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500;
+      text-decoration: none; transition: all 0.25s;
+    }
+    .btn-border:hover { border-color: var(--black); color: var(--black); }
+    .hero-right {
+      background: var(--alabaster);
+      position: relative; overflow: hidden;
+    }
+    .hero-right-bg {
+      position: absolute; inset: 0;
+      background: var(--rosy-granite); opacity: 0.1;
+    }
+    .hero-featured-card {
+      position: absolute; bottom: 3rem; left: 3rem;
+      background: var(--platinum); padding: 2rem;
+      max-width: 320px;
+    }
+    .featured-tag {
+      font-size: 0.55rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--rosy-granite); margin-bottom: 0.75rem;
+    }
+    .featured-title {
+      font-family: 'Cormorant', serif;
+      font-size: 1.4rem; font-weight: 500; margin-bottom: 0.35rem;
+    }
+    .featured-address {
+      font-size: 0.72rem; color: var(--dim-grey); font-weight: 300; margin-bottom: 1rem;
+    }
+    .featured-price {
+      font-family: 'Cormorant', serif;
+      font-size: 1.8rem; font-weight: 300; font-style: italic;
+    }
+    .featured-details {
+      display: flex; gap: 1.5rem; margin-top: 0.75rem;
+      font-size: 0.65rem; letter-spacing: 0.08em; color: var(--rosy-granite);
+    }
+
+    /* LISTINGS */
+    .listings { padding: 6rem 4rem; }
+    .list-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--alabaster); padding-bottom: 1.5rem;
+    }
+    .list-title {
+      font-family: 'Cormorant', serif;
+      font-size: 2rem; font-weight: 400;
+    }
+    .list-filters { display: flex; gap: 0.5rem; }
+    .filter-btn {
+      font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+      padding: 0.45rem 1rem; border: 1px solid var(--alabaster);
+      color: var(--dim-grey); cursor: pointer; transition: all 0.2s; background: none;
+    }
+    .filter-btn.active, .filter-btn:hover { border-color: var(--black); color: var(--black); }
+    .listings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .listing-card { cursor: pointer; }
+    .listing-img {
+      aspect-ratio: 4/3; background: var(--alabaster);
+      position: relative; overflow: hidden; margin-bottom: 1.25rem;
+    }
+    .listing-img-bg { position: absolute; inset: 0; background: var(--rosy-granite); opacity: 0.12; }
+    .listing-img:hover .listing-img-bg { opacity: 0.18; }
+    .listing-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--black); color: var(--platinum);
+      font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+    }
+    .listing-details {  }
+    .listing-price {
+      font-family: 'Cormorant', serif;
+      font-size: 1.5rem; font-weight: 400; font-style: italic; margin-bottom: 0.3rem;
+    }
+    .listing-name {
+      font-size: 0.85rem; font-weight: 500; margin-bottom: 0.25rem;
+    }
+    .listing-address {
+      font-size: 0.72rem; color: var(--dim-grey); font-weight: 300; margin-bottom: 0.75rem;
+    }
+    .listing-specs {
+      display: flex; gap: 1.25rem;
+      font-size: 0.65rem; letter-spacing: 0.08em; color: var(--rosy-granite); font-weight: 500;
+    }
+
+    /* STATS */
+    .stats {
+      background: var(--black); color: var(--platinum);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .stat-cell {
+      padding: 3.5rem 4rem;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-val {
+      font-family: 'Cormorant', serif;
+      font-size: 3rem; font-weight: 300; font-style: italic; line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .stat-lbl {
+      font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--rosy-granite);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 4rem;
+      border-top: 1px solid var(--alabaster);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .foot-logo {
+      font-family: 'Cormorant', serif;
+      font-size: 1rem; letter-spacing: 0.08em;
+    }
+    .foot-links { display: flex; gap: 2rem; }
+    .foot-links a {
+      font-size: 0.62rem; letter-spacing: 0.12em;
+      color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .foot-links a:hover { color: var(--black); }
+    .foot-copy { font-size: 0.62rem; letter-spacing: 0.08em; color: var(--rosy-granite); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Stratum</div>
+    <ul class="nav-links">
+      <li><a href="#">Buy</a></li>
+      <li><a href="#">Rent</a></li>
+      <li><a href="#">Sell</a></li>
+      <li><a href="#">Agents</a></li>
+      <li><a href="#">Journal</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="tel:+12125550180" class="nav-tel">+1 (212) 555-0180</a>
+      <a href="#" class="nav-contact">Contact an Agent</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-breadcrumb">Premium Real Estate · New York Metro</div>
+      <h1 class="hero-title">
+        Find a home<br>
+        <em>worth living in.</em>
+      </h1>
+      <p class="hero-desc">Stratum represents the finest residential and commercial properties in New York, Connecticut, and New Jersey — with concierge-level service at every step.</p>
+      <div class="hero-cta">
+        <a href="#" class="btn-dark">Browse Listings</a>
+        <a href="#" class="btn-border">Sell Your Property</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-bg"></div>
+      <div class="hero-featured-card">
+        <div class="featured-tag">Featured Listing</div>
+        <div class="featured-title">The Weston Penthouse</div>
+        <div class="featured-address">1180 Fifth Avenue, Upper East Side, New York</div>
+        <div class="featured-price">$12,400,000</div>
+        <div class="featured-details">
+          <span>4 BD</span><span>4.5 BA</span><span>6,200 sqft</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="listings">
+    <div class="list-header">
+      <h2 class="list-title">New to Market</h2>
+      <div class="list-filters">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Under $2M</button>
+        <button class="filter-btn">$2M–$8M</button>
+        <button class="filter-btn">$8M+</button>
+      </div>
+    </div>
+    <div class="listings-grid">
+      <div class="listing-card">
+        <div class="listing-img">
+          <div class="listing-img-bg"></div>
+          <div class="listing-badge">New</div>
+        </div>
+        <div class="listing-details">
+          <div class="listing-price">$4,250,000</div>
+          <div class="listing-name">Park Slope Brownstone</div>
+          <div class="listing-address">218 Berkeley Place, Brooklyn, NY</div>
+          <div class="listing-specs">
+            <span>5 BD</span><span>3 BA</span><span>3,800 sqft</span>
+          </div>
+        </div>
+      </div>
+      <div class="listing-card">
+        <div class="listing-img">
+          <div class="listing-img-bg"></div>
+          <div class="listing-badge">Exclusive</div>
+        </div>
+        <div class="listing-details">
+          <div class="listing-price">$1,895,000</div>
+          <div class="listing-name">Tribeca Loft</div>
+          <div class="listing-address">45 Worth Street, Tribeca, New York</div>
+          <div class="listing-specs">
+            <span>2 BD</span><span>2 BA</span><span>2,200 sqft</span>
+          </div>
+        </div>
+      </div>
+      <div class="listing-card">
+        <div class="listing-img">
+          <div class="listing-img-bg"></div>
+          <div class="listing-badge">Reduced</div>
+        </div>
+        <div class="listing-details">
+          <div class="listing-price">$6,750,000</div>
+          <div class="listing-name">Greenwich Estate</div>
+          <div class="listing-address">74 Round Hill Rd, Greenwich, CT</div>
+          <div class="listing-specs">
+            <span>6 BD</span><span>5 BA</span><span>8,400 sqft</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat-cell"><div class="stat-val">$2.8B</div><div class="stat-lbl">Sold in 2025</div></div>
+    <div class="stat-cell"><div class="stat-val">420+</div><div class="stat-lbl">Listings Active</div></div>
+    <div class="stat-cell"><div class="stat-val">98%</div><div class="stat-lbl">Client Satisfaction</div></div>
+    <div class="stat-cell"><div class="stat-val">22yr</div><div class="stat-lbl">In the Market</div></div>
+  </div>
+
+  <footer>
+    <div class="foot-logo">STRATUM PROPERTIES</div>
+    <div class="foot-links">
+      <a href="#">Listings</a><a href="#">Agents</a><a href="#">About</a><a href="#">Privacy</a>
+    </div>
+    <div class="foot-copy">© 2026 Stratum Properties LLC · Licensed Real Estate Broker</div>
+  </footer>
+</body>
+</html>

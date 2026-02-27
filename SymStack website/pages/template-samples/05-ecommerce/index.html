@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crest — Considered Objects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #000000;
+      --dim-grey: #66666e;
+      --rosy-granite: #9999a1;
+      --alabaster: #e6e6e9;
+      --platinum: #f4f4f6;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--platinum);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ANNOUNCEMENT */
+    .announce {
+      background: var(--black); color: var(--platinum);
+      text-align: center; padding: 0.7rem 2rem;
+      font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .announce a { color: var(--rosy-granite); text-decoration: none; margin-left: 0.5rem; }
+
+    /* NAV */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 3rem;
+      border-bottom: 1px solid var(--alabaster);
+      background: var(--platinum);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-left { display: flex; gap: 2rem; list-style: none; }
+    .nav-left a {
+      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-left a:hover { color: var(--black); }
+    .logo {
+      font-family: 'Libre Caslon Text', serif;
+      font-size: 1.4rem; font-weight: 700; letter-spacing: 0.05em;
+      position: absolute; left: 50%; transform: translateX(-50%);
+    }
+    .nav-right { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-icon {
+      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--dim-grey); text-decoration: none; cursor: pointer;
+      transition: color 0.2s;
+    }
+    .nav-icon:hover { color: var(--black); }
+    .cart-btn {
+      padding: 0.55rem 1.2rem;
+      background: var(--black); color: var(--platinum);
+      font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .cart-btn:hover { opacity: 0.8; }
+
+    /* HERO */
+    .hero {
+      display: grid; grid-template-columns: 1fr 1fr; min-height: 85vh;
+    }
+    .hero-left {
+      padding: 5rem 4rem 5rem 3rem;
+      display: flex; flex-direction: column; justify-content: center;
+      border-right: 1px solid var(--alabaster);
+    }
+    .hero-tag {
+      font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--rosy-granite); margin-bottom: 2rem;
+    }
+    .hero-title {
+      font-family: 'Libre Caslon Text', serif;
+      font-size: clamp(2.5rem, 4vw, 4.5rem);
+      font-weight: 700; line-height: 1.05; letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em { font-style: italic; font-weight: 400; }
+    .hero-desc {
+      font-size: 0.95rem; font-weight: 300; line-height: 1.8;
+      color: var(--dim-grey); max-width: 42ch; margin-bottom: 3rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; align-items: center; }
+    .btn-black {
+      display: inline-block; padding: 0.9rem 2.2rem;
+      background: var(--black); color: var(--platinum);
+      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .btn-black:hover { opacity: 0.82; }
+    .btn-text {
+      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .btn-text:hover { color: var(--black); }
+    .hero-right {
+      background: var(--alabaster);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-product-placeholder {
+      width: 65%; aspect-ratio: 3/4;
+      background: var(--rosy-granite);
+      opacity: 0.25;
+    }
+    .hero-badge {
+      position: absolute; bottom: 3rem; right: 3rem;
+      background: var(--black); color: var(--platinum);
+      padding: 1rem 1.5rem; text-align: center;
+    }
+    .hero-badge-title {
+      font-family: 'Libre Caslon Text', serif;
+      font-size: 1rem; font-weight: 400; font-style: italic;
+    }
+    .hero-badge-sub {
+      font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--rosy-granite); margin-top: 0.25rem;
+    }
+
+    /* CATEGORIES */
+    .categories { padding: 5rem 3rem; }
+    .cat-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--alabaster); padding-bottom: 1.25rem;
+    }
+    .cat-title {
+      font-family: 'Libre Caslon Text', serif;
+      font-size: 1.5rem; font-weight: 400;
+    }
+    .cat-link {
+      font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .cat-link:hover { color: var(--black); }
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .cat-card { cursor: pointer; }
+    .cat-thumb {
+      aspect-ratio: 3/4; background: var(--alabaster);
+      margin-bottom: 1rem; overflow: hidden; position: relative;
+      transition: opacity 0.3s;
+    }
+    .cat-card:hover .cat-thumb { opacity: 0.85; }
+    .cat-thumb-inner {
+      position: absolute; inset: 0;
+      background: var(--rosy-granite); opacity: 0.15;
+    }
+    .cat-name {
+      font-family: 'Libre Caslon Text', serif;
+      font-size: 1rem; font-weight: 400; margin-bottom: 0.2rem;
+    }
+    .cat-count { font-size: 0.68rem; color: var(--rosy-granite); letter-spacing: 0.08em; }
+
+    /* PRODUCTS */
+    .products { padding: 5rem 3rem; background: var(--alabaster); }
+    .prod-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 2.5rem;
+    }
+    .prod-title {
+      font-family: 'Libre Caslon Text', serif;
+      font-size: 1.5rem; font-weight: 400;
+    }
+    .prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rosy-granite); background: rgba(153,153,161,0.3); }
+    .prod-card { background: var(--platinum); overflow: hidden; }
+    .prod-img {
+      aspect-ratio: 1;
+      background: var(--alabaster);
+      position: relative; overflow: hidden; cursor: pointer;
+    }
+    .prod-img::after {
+      content: 'Quick Add';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: var(--black); color: var(--platinum);
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.85rem; text-align: center;
+      transform: translateY(100%); transition: transform 0.3s;
+    }
+    .prod-card:hover .prod-img::after { transform: translateY(0); }
+    .prod-info { padding: 1.25rem 1.25rem 1.5rem; }
+    .prod-name {
+      font-family: 'Libre Caslon Text', serif;
+      font-size: 1rem; font-weight: 400; margin-bottom: 0.25rem;
+    }
+    .prod-mat { font-size: 0.72rem; color: var(--rosy-granite); margin-bottom: 0.5rem; }
+    .prod-price { font-size: 0.9rem; font-weight: 500; }
+
+    /* MANIFESTO */
+    .manifesto {
+      padding: 7rem 3rem;
+      text-align: center; max-width: 800px; margin: 0 auto;
+    }
+    .manifesto blockquote {
+      font-family: 'Libre Caslon Text', serif;
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-style: italic; font-weight: 400; line-height: 1.4;
+      color: var(--black); margin-bottom: 1.5rem;
+    }
+    .manifesto cite {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--rosy-granite);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--black); color: var(--platinum);
+      padding: 3rem;
+    }
+    .foot-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .foot-brand h3 {
+      font-family: 'Libre Caslon Text', serif;
+      font-size: 1.2rem; margin-bottom: 1rem;
+    }
+    .foot-brand p { font-size: 0.8rem; color: var(--dim-grey); line-height: 1.7; max-width: 30ch; }
+    .foot-col h4 {
+      font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--rosy-granite); margin-bottom: 1.25rem;
+    }
+    .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .foot-col ul a {
+      font-size: 0.82rem; color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .foot-col ul a:hover { color: var(--platinum); }
+    .foot-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 1.5rem;
+      display: flex; justify-content: space-between;
+      font-size: 0.62rem; letter-spacing: 0.1em; color: var(--dim-grey);
+    }
+  </style>
+</head>
+<body>
+  <div class="announce">
+    Free shipping on orders over $150 <a href="#">Shop Now →</a>
+  </div>
+
+  <nav>
+    <ul class="nav-left">
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">Journal</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <div class="logo">CREST</div>
+    <div class="nav-right">
+      <a href="#" class="nav-icon">Search</a>
+      <a href="#" class="nav-icon">Account</a>
+      <a href="#" class="cart-btn">Cart (0)</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">New Arrivals — Winter 2026</div>
+      <h1 class="hero-title">Objects that<br><em>endure.</em></h1>
+      <p class="hero-desc">We make things to last. Crest is a collection of considered objects — each designed with a single purpose and made to outlive the moment of purchase.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-black">Shop the Collection</a>
+        <a href="#" class="btn-text">Our Story →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-product-placeholder"></div>
+      <div class="hero-badge">
+        <div class="hero-badge-title">Winter Collection</div>
+        <div class="hero-badge-sub">42 New Pieces</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="categories">
+    <div class="cat-header">
+      <h2 class="cat-title">Shop by Category</h2>
+      <a href="#" class="cat-link">View All →</a>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-thumb"><div class="cat-thumb-inner"></div></div>
+        <div class="cat-name">Ceramics</div>
+        <div class="cat-count">24 pieces</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-thumb"><div class="cat-thumb-inner"></div></div>
+        <div class="cat-name">Textiles</div>
+        <div class="cat-count">18 pieces</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-thumb"><div class="cat-thumb-inner"></div></div>
+        <div class="cat-name">Lighting</div>
+        <div class="cat-count">12 pieces</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-thumb"><div class="cat-thumb-inner"></div></div>
+        <div class="cat-name">Stationery</div>
+        <div class="cat-count">30 pieces</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="products">
+    <div class="prod-header">
+      <h2 class="prod-title">Best Sellers</h2>
+      <a href="#" class="cat-link">View All →</a>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card">
+        <div class="prod-img"></div>
+        <div class="prod-info">
+          <div class="prod-name">Linen Table Runner</div>
+          <div class="prod-mat">Washed Belgian linen · Natural</div>
+          <div class="prod-price">$88</div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img"></div>
+        <div class="prod-info">
+          <div class="prod-name">Ceramic Taper Holder</div>
+          <div class="prod-mat">Hand-thrown stoneware · Matte</div>
+          <div class="prod-price">$64</div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img"></div>
+        <div class="prod-info">
+          <div class="prod-name">Merino Wool Throw</div>
+          <div class="prod-mat">100% Merino · Oyster</div>
+          <div class="prod-price">$195</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <blockquote>"We believe the objects you live with shape the way you think. Choose slowly. Choose well."</blockquote>
+    <cite>— The Crest Manifesto</cite>
+  </section>
+
+  <footer>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h3>CREST</h3>
+        <p>Considered objects, made to last. Designed with intention, crafted with care.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Ceramics</a></li>
+          <li><a href="#">Textiles</a></li>
+          <li><a href="#">Lighting</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Journal</a></li>
+          <li><a href="#">Stockists</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Care Guide</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Crest Objects, LLC</span>
+      <span>Privacy · Terms · Accessibility</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Studio — Architecture &amp; Spatial Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300;400;600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #000000;
+      --dim-grey: #66666e;
+      --rosy-granite: #9999a1;
+      --alabaster: #e6e6e9;
+      --platinum: #f4f4f6;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--platinum);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* SIDE NAV */
+    .sidenav {
+      position: fixed; left: 0; top: 0; bottom: 0; width: 4rem;
+      background: var(--black);
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: space-between; padding: 2rem 0;
+      z-index: 200;
+    }
+    .sidenav-logo {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--platinum);
+      writing-mode: vertical-rl; transform: rotate(180deg);
+      text-decoration: none;
+    }
+    .sidenav-links {
+      display: flex; flex-direction: column; align-items: center; gap: 2rem;
+      list-style: none;
+    }
+    .sidenav-links a {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 300;
+      color: var(--rosy-granite); text-decoration: none;
+      writing-mode: vertical-rl; transform: rotate(180deg);
+      transition: color 0.2s;
+    }
+    .sidenav-links a:hover { color: var(--platinum); }
+    .sidenav-contact {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 300;
+      color: var(--dim-grey);
+      writing-mode: vertical-rl; transform: rotate(180deg);
+    }
+
+    /* MAIN */
+    main { margin-left: 4rem; }
+
+    /* TOP NAV */
+    .topnav {
+      display: flex; align-items: center; justify-content: flex-end;
+      padding: 1.5rem 4rem 1.5rem 2rem;
+      border-bottom: 1px solid var(--alabaster);
+    }
+    .topnav-items { display: flex; gap: 2.5rem; }
+    .topnav-items a {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .topnav-items a:hover { color: var(--black); }
+    .topnav-btn {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 0.55rem 1.4rem;
+      border: 1px solid var(--black); color: var(--black);
+      text-decoration: none; transition: all 0.25s;
+    }
+    .topnav-btn:hover { background: var(--black); color: var(--platinum); }
+
+    /* HERO */
+    .hero {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 90vh;
+    }
+    .hero-left {
+      padding: 5rem 4rem 5rem 2rem;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      border-right: 1px solid var(--alabaster);
+    }
+    .hero-num {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem; font-weight: 200; letter-spacing: 0.3em;
+      color: var(--rosy-granite); margin-bottom: 4rem;
+    }
+    .hero-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: clamp(3rem, 6vw, 6.5rem);
+      font-weight: 100; line-height: 1.0; letter-spacing: -0.01em;
+      margin-bottom: 3rem;
+    }
+    .hero-title strong { font-weight: 600; display: block; }
+    .hero-desc {
+      font-size: 0.88rem; font-weight: 300; line-height: 1.9;
+      color: var(--dim-grey); max-width: 44ch; margin-bottom: 3rem;
+    }
+    .hero-cta { display: flex; gap: 1.5rem; align-items: center; }
+    .btn-line {
+      display: inline-block; padding: 0.85rem 2rem;
+      border: 1px solid var(--black); color: var(--black);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.62rem; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.25s;
+    }
+    .btn-line:hover { background: var(--black); color: var(--platinum); }
+    .hero-link {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.62rem; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--rosy-granite); text-decoration: none; transition: color 0.2s;
+    }
+    .hero-link:hover { color: var(--black); }
+    .hero-right {
+      display: grid; grid-template-rows: 2fr 1fr;
+    }
+    .hero-img-main { background: var(--alabaster); position: relative; overflow: hidden; }
+    .hero-img-main-bg { position: absolute; inset: 0; background: var(--rosy-granite); opacity: 0.12; }
+    .hero-img-meta {
+      background: var(--black); color: var(--platinum);
+      padding: 2rem 2.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .img-meta-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.8rem; font-weight: 300; letter-spacing: 0.12em;
+    }
+    .img-meta-year {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem; font-weight: 200; letter-spacing: 0.2em; color: var(--rosy-granite);
+    }
+
+    /* PROJECTS */
+    .projects { padding: 5rem 2rem 5rem 2rem; }
+    .proj-header {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2rem; margin-bottom: 3rem;
+      padding-bottom: 1.5rem; border-bottom: 1px solid var(--alabaster);
+    }
+    .proj-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 1.5rem; font-weight: 200; letter-spacing: 0.05em;
+    }
+    .proj-desc { font-size: 0.82rem; font-weight: 300; color: var(--dim-grey); line-height: 1.75; }
+    .projects-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+    .proj-item {
+      background: var(--alabaster);
+      position: relative; overflow: hidden; cursor: pointer;
+    }
+    .proj-item.span-8 { grid-column: span 8; aspect-ratio: 8/5; }
+    .proj-item.span-4 { grid-column: span 4; aspect-ratio: 4/5; }
+    .proj-item.span-5 { grid-column: span 5; aspect-ratio: 5/4; }
+    .proj-item.span-7 { grid-column: span 7; aspect-ratio: 7/4; }
+    .proj-bg { position: absolute; inset: 0; background: var(--rosy-granite); opacity: 0.1; transition: opacity 0.4s; }
+    .proj-item:hover .proj-bg { opacity: 0.2; }
+    .proj-info {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.5rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+      color: var(--platinum);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .proj-item:hover .proj-info { opacity: 1; }
+    .proj-info-name {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.82rem; font-weight: 300; letter-spacing: 0.12em; margin-bottom: 0.2rem;
+    }
+    .proj-info-type { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rosy-granite); }
+
+    /* ABOUT */
+    .about {
+      background: var(--black); color: var(--platinum);
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+    }
+    .about-text {
+      grid-column: span 2;
+      padding: 5rem 3rem 5rem 2rem;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .about-text h2 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 3.5rem);
+      font-weight: 100; letter-spacing: 0.02em; line-height: 1.15;
+      margin-bottom: 2rem;
+    }
+    .about-text p {
+      font-size: 0.88rem; font-weight: 300; line-height: 1.9;
+      color: var(--rosy-granite); max-width: 55ch; margin-bottom: 2.5rem;
+    }
+    .about-stats { padding: 5rem 3rem; }
+    .about-stat { margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .about-stat:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .about-stat-val {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 2.5rem; font-weight: 200; letter-spacing: -0.01em;
+    }
+    .about-stat-lbl { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rosy-granite); margin-top: 0.3rem; }
+
+    /* FOOTER */
+    footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.75rem 2rem;
+      border-top: 1px solid var(--alabaster);
+    }
+    .foot-copy {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem; font-weight: 200; letter-spacing: 0.15em; color: var(--rosy-granite);
+    }
+    .foot-links { display: flex; gap: 2rem; }
+    .foot-links a {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem; font-weight: 200; letter-spacing: 0.15em;
+      color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .foot-links a:hover { color: var(--black); }
+  </style>
+</head>
+<body>
+  <aside class="sidenav">
+    <a href="#" class="sidenav-logo">Form Studio</a>
+    <ul class="sidenav-links">
+      <li><a href="#">Projects</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Press</a></li>
+    </ul>
+    <div class="sidenav-contact">Oslo · Berlin</div>
+  </aside>
+
+  <main>
+    <div class="topnav">
+      <div class="topnav-items">
+        <a href="#">Residential</a>
+        <a href="#">Commercial</a>
+        <a href="#">Cultural</a>
+        <a href="#">Interiors</a>
+      </div>
+      <a href="#" class="topnav-btn" style="margin-left:2rem">Start a Project</a>
+    </div>
+
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-num">01 / Intro</div>
+        <h1 class="hero-title">
+          Space<br>
+          as<br>
+          <strong>experience.</strong>
+        </h1>
+        <p class="hero-desc">Form Studio is an international architecture and spatial design practice. We work with clients who believe that architecture is not merely shelter — it is lived experience, shaped with precision and intention.</p>
+        <div class="hero-cta">
+          <a href="#" class="btn-line">View Projects</a>
+          <a href="#" class="hero-link">Contact →</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-img-main"><div class="hero-img-main-bg"></div></div>
+        <div class="hero-img-meta">
+          <div class="img-meta-title">Villa Kratt — Kragerø, Norway</div>
+          <div class="img-meta-year">2025</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects">
+      <div class="proj-header">
+        <h2 class="proj-title">Selected Projects</h2>
+        <p class="proj-desc">A selection of completed works across residential, cultural, and commercial typologies — each rooted in site, program, and material honesty.</p>
+      </div>
+      <div class="projects-grid">
+        <div class="proj-item span-8">
+          <div class="proj-bg"></div>
+          <div class="proj-info">
+            <div class="proj-info-name">The Skarpa House</div>
+            <div class="proj-info-type">Residential · Oslo, 2024</div>
+          </div>
+        </div>
+        <div class="proj-item span-4">
+          <div class="proj-bg"></div>
+          <div class="proj-info">
+            <div class="proj-info-name">Klett Cultural Centre</div>
+            <div class="proj-info-type">Cultural · Bergen, 2024</div>
+          </div>
+        </div>
+        <div class="proj-item span-5">
+          <div class="proj-bg"></div>
+          <div class="proj-info">
+            <div class="proj-info-name">Neue Office Berlin</div>
+            <div class="proj-info-type">Commercial · Berlin, 2023</div>
+          </div>
+        </div>
+        <div class="proj-item span-7">
+          <div class="proj-bg"></div>
+          <div class="proj-info">
+            <div class="proj-info-name">The Bay Residence</div>
+            <div class="proj-info-type">Residential · Ålesund, 2025</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="about-text">
+        <h2>Architecture as the art of making places matter.</h2>
+        <p>Founded in 2012 by Ingrid Form and Kai Lund, Form Studio has grown from a two-person practice to a studio of 24 architects, designers, and strategists. We are based in Oslo and Berlin, with projects across Northern Europe and North America.</p>
+        <a href="#" class="btn-line" style="color:var(--platinum);border-color:rgba(255,255,255,0.2)">Our Practice →</a>
+      </div>
+      <div class="about-stats">
+        <div class="about-stat"><div class="about-stat-val">82</div><div class="about-stat-lbl">Completed Projects</div></div>
+        <div class="about-stat"><div class="about-stat-val">14</div><div class="about-stat-lbl">Countries</div></div>
+        <div class="about-stat"><div class="about-stat-val">12yr</div><div class="about-stat-lbl">In Practice</div></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot-copy">© 2026 Form Studio AS · Architecture &amp; Spatial Design</div>
+      <div class="foot-links">
+        <a href="#">Instagram</a><a href="#">Dezeen</a><a href="#">Press</a><a href="#">Careers</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axiom — Intelligent Infrastructure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #000000;
+      --dim-grey: #66666e;
+      --rosy-granite: #9999a1;
+      --alabaster: #e6e6e9;
+      --platinum: #f4f4f6;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--platinum);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 4rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(16px);
+    }
+    .logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.95rem; font-weight: 500;
+      letter-spacing: 0.25em; text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 0.12em;
+      color: var(--dim-grey); text-decoration: none; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--platinum); }
+    .nav-cta {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.55rem 1.4rem;
+      border: 1px solid rgba(153,153,161,0.4);
+      color: var(--platinum); text-decoration: none;
+      transition: all 0.25s;
+    }
+    .nav-cta:hover { background: var(--platinum); color: var(--black); border-color: var(--platinum); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 4rem;
+      padding: 8rem 4rem 5rem;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--rosy-granite);
+      border: 1px solid rgba(153,153,161,0.25);
+      padding: 0.35rem 0.8rem; margin-bottom: 2rem;
+      animation: fadeUp 0.7s ease 0.1s both;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--rosy-granite); animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
+    .hero-title {
+      font-size: clamp(2.8rem, 4.5vw, 4.5rem);
+      font-weight: 300; line-height: 1.08; letter-spacing: -0.025em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.7s ease 0.2s both;
+    }
+    .hero-title em { font-style: italic; color: var(--rosy-granite); }
+    .hero-sub {
+      font-size: 1rem; font-weight: 300; line-height: 1.75;
+      color: var(--dim-grey); max-width: 44ch; margin-bottom: 2.5rem;
+      animation: fadeUp 0.7s ease 0.3s both;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; align-items: center;
+      animation: fadeUp 0.7s ease 0.4s both;
+    }
+    .btn-primary {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.9rem 2.2rem;
+      background: var(--platinum); color: var(--black);
+      border: none; cursor: pointer; text-decoration: none; display: inline-block;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-ghost {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--rosy-granite); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--platinum); }
+
+    /* TERMINAL */
+    .terminal {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.09);
+      animation: fadeRight 0.8s ease 0.3s both;
+    }
+    @keyframes fadeRight { from{opacity:0;transform:translateX(24px)} to{opacity:1;transform:translateX(0)} }
+    .term-bar {
+      display: flex; align-items: center; gap: 0.45rem;
+      padding: 0.7rem 1rem;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #333; }
+    .term-body { padding: 1.75rem 1.5rem; font-family: 'DM Mono', monospace; font-size: 0.8rem; line-height: 2; }
+    .t-cmt { color: var(--dim-grey); }
+    .t-cmd { color: var(--rosy-granite); }
+    .t-ok  { color: var(--alabaster); }
+    .cursor {
+      display: inline-block; width: 8px; height: 0.95em;
+      background: var(--rosy-granite); vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50%{opacity:0} }
+
+    /* METRICS BAR */
+    .metrics {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .metric {
+      padding: 2.5rem 4rem;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .metric:last-child { border-right: none; }
+    .metric-val {
+      font-family: 'DM Mono', monospace;
+      font-size: 2.2rem; font-weight: 300; letter-spacing: -0.02em;
+    }
+    .metric-lbl {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--dim-grey); margin-top: 0.3rem;
+    }
+
+    /* FEATURES */
+    .features { padding: 6rem 4rem; }
+    .sec-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--dim-grey); margin-bottom: 3rem;
+    }
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: rgba(255,255,255,0.07);
+    }
+    .feature-card {
+      background: var(--black); padding: 2.5rem;
+      transition: background 0.3s;
+    }
+    .feature-card:hover { background: rgba(255,255,255,0.025); }
+    .f-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem; color: var(--dim-grey); letter-spacing: 0.1em; margin-bottom: 1.5rem;
+    }
+    .f-title { font-size: 1.05rem; font-weight: 400; margin-bottom: 0.6rem; letter-spacing: -0.01em; }
+    .f-desc { font-size: 0.875rem; color: var(--dim-grey); line-height: 1.75; }
+
+    /* CTA */
+    .cta {
+      padding: 8rem 4rem; text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .cta h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 300;
+      letter-spacing: -0.025em; margin-bottom: 1rem;
+      max-width: 22ch; margin-inline: auto;
+    }
+    .cta p { color: var(--dim-grey); margin-bottom: 2.5rem; }
+
+    /* FOOTER */
+    footer {
+      padding: 1.75rem 4rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .foot-copy {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem; letter-spacing: 0.1em; color: var(--dim-grey);
+    }
+    .foot-links { display: flex; gap: 2rem; }
+    .foot-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem; letter-spacing: 0.1em;
+      color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .foot-links a:hover { color: var(--platinum); }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Axiom</div>
+    <ul class="nav-links">
+      <li><a href="#">Product</a></li>
+      <li><a href="#">Docs</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Get Started</a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow">Now in Public Beta</div>
+      <h1 class="hero-title">Infrastructure<br>that thinks <em>ahead.</em></h1>
+      <p class="hero-sub">Axiom gives your team predictive infrastructure management — zero downtime, automatic scaling, and intelligent anomaly detection from day one.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary">Start Free Trial</a>
+        <a href="#" class="btn-ghost">Read the Docs →</a>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="term-body">
+        <div class="t-cmt"># Initialize Axiom in your project</div>
+        <div class="t-cmd">$ axiom init --project=myapp</div>
+        <div class="t-ok">✓ Connected to cluster (us-east-1)</div>
+        <div class="t-ok">✓ Monitoring 3 services</div>
+        <div class="t-ok">✓ Auto-scaling configured</div>
+        <br>
+        <div class="t-cmd">$ axiom deploy --env=production</div>
+        <div class="t-ok">✓ Build complete in 2.1s</div>
+        <div class="t-ok">✓ Zero-downtime rollout</div>
+        <div class="t-ok">✓ Health check passed</div>
+        <br>
+        <div class="t-cmd">$ <span class="cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-val">99.99%</div><div class="metric-lbl">Uptime SLA</div></div>
+    <div class="metric"><div class="metric-val">12ms</div><div class="metric-lbl">Avg Response</div></div>
+    <div class="metric"><div class="metric-val">40k+</div><div class="metric-lbl">Teams</div></div>
+    <div class="metric"><div class="metric-val">$0</div><div class="metric-lbl">Egress Fees</div></div>
+  </div>
+
+  <section class="features">
+    <div class="sec-label">// Core Capabilities</div>
+    <div class="feature-grid">
+      <div class="feature-card"><div class="f-num">01</div><h3 class="f-title">Predictive Scaling</h3><p class="f-desc">ML-powered resource prediction scales your infrastructure before traffic hits, not after.</p></div>
+      <div class="feature-card"><div class="f-num">02</div><h3 class="f-title">Anomaly Detection</h3><p class="f-desc">Real-time pattern analysis flags issues up to 4 hours before they become incidents.</p></div>
+      <div class="feature-card"><div class="f-num">03</div><h3 class="f-title">Zero-Config Deploys</h3><p class="f-desc">Push code. Axiom handles the rest — rollbacks, health checks, canary releases built in.</p></div>
+      <div class="feature-card"><div class="f-num">04</div><h3 class="f-title">Global Edge Network</h3><p class="f-desc">200+ PoPs across 6 continents. Every user within 50ms of your infrastructure.</p></div>
+      <div class="feature-card"><div class="f-num">05</div><h3 class="f-title">Unified Observability</h3><p class="f-desc">Logs, metrics, and traces in one view. Correlate across your entire stack instantly.</p></div>
+      <div class="feature-card"><div class="f-num">06</div><h3 class="f-title">Team Workflows</h3><p class="f-desc">Role-based access, audit trails, and approval flows built for how teams actually work.</p></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Ready to stop firefighting?</h2>
+    <p>Join 40,000+ teams shipping with confidence.</p>
+    <a href="#" class="btn-primary">Get Started — It's Free</a>
+  </section>
+
+  <footer>
+    <div class="foot-copy">© 2026 Axiom Technologies, Inc.</div>
+    <div class="foot-links">
+      <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Status</a><a href="#">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volt — Digital Marketing Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #000000;
+      --dim-grey: #66666e;
+      --rosy-granite: #9999a1;
+      --alabaster: #e6e6e9;
+      --platinum: #f4f4f6;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--black);
+      color: var(--platinum);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--platinum);
+      position: fixed; top: 0; left: 0; pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.3s, height 0.3s;
+      z-index: 9999; mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.4);
+      position: fixed; top: 0; left: 0; pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, width 0.3s, height 0.3s;
+      z-index: 9998;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.5rem 3rem;
+      mix-blend-mode: difference;
+    }
+    .logo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.8rem; letter-spacing: 0.08em;
+      color: var(--platinum);
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--platinum); text-decoration: none; opacity: 0.5;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-cta {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.6rem 1.5rem; border: 1px solid var(--platinum);
+      color: var(--platinum); text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-cta:hover { background: var(--platinum); color: var(--black); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 3rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-marquee {
+      position: absolute; top: 50%; left: 0; right: 0;
+      transform: translateY(-50%);
+      overflow: hidden; pointer-events: none;
+    }
+    .marquee-track {
+      display: flex; white-space: nowrap;
+      animation: marquee 20s linear infinite;
+    }
+    .marquee-item {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(8rem, 18vw, 18rem);
+      letter-spacing: -0.02em;
+      color: rgba(255,255,255,0.04);
+      flex-shrink: 0; padding-right: 2rem;
+    }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    .hero-content { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--rosy-granite); margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(5rem, 14vw, 15rem);
+      line-height: 0.88; letter-spacing: -0.01em;
+      margin-bottom: 2.5rem;
+    }
+    .hero-title span { display: block; }
+    .hero-title .outlined {
+      -webkit-text-stroke: 1px var(--platinum);
+      color: transparent;
+    }
+    .hero-bottom {
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .hero-desc {
+      font-size: 1rem; font-weight: 300; line-height: 1.75;
+      color: var(--dim-grey); max-width: 38ch;
+    }
+    .hero-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 1rem; }
+    .btn-giant {
+      display: inline-block;
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.2rem; letter-spacing: 0.08em;
+      padding: 1rem 2.5rem;
+      background: var(--platinum); color: var(--black);
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .btn-giant:hover { opacity: 0.88; }
+    .hero-scroll-hint {
+      font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--dim-grey);
+    }
+
+    /* TICKER */
+    .ticker {
+      background: var(--platinum); color: var(--black);
+      overflow: hidden; padding: 0.85rem 0;
+      border-top: 1px solid var(--alabaster);
+      border-bottom: 1px solid var(--alabaster);
+    }
+    .ticker-track {
+      display: flex; white-space: nowrap;
+      animation: ticker 30s linear infinite;
+    }
+    .ticker-item {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1rem; letter-spacing: 0.1em;
+      padding: 0 2rem; display: inline-flex; align-items: center; gap: 2rem;
+    }
+    .ticker-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--rosy-granite); display: inline-block; }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* SERVICES */
+    .services { padding: 6rem 3rem; }
+    .services-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 3rem;
+    }
+    .services-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(2.5rem, 5vw, 5rem); letter-spacing: 0.02em;
+    }
+    .services-sub {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--dim-grey);
+    }
+    .service-list { border-top: 1px solid rgba(255,255,255,0.1); }
+    .service-item {
+      display: flex; align-items: center;
+      padding: 2rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.3s; cursor: pointer;
+    }
+    .service-item:hover { padding-left: 1.5rem; }
+    .service-num {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 3.5rem; color: rgba(255,255,255,0.08);
+      width: 100px; flex-shrink: 0; line-height: 1;
+    }
+    .service-item:hover .service-num { color: rgba(255,255,255,0.15); }
+    .service-info { flex: 1; }
+    .service-name {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(1.5rem, 3vw, 2.5rem); letter-spacing: 0.02em;
+      margin-bottom: 0.25rem; transition: letter-spacing 0.3s;
+    }
+    .service-item:hover .service-name { letter-spacing: 0.05em; }
+    .service-tags { display: flex; gap: 0.75rem; }
+    .service-tag {
+      font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--dim-grey);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.2rem 0.6rem;
+    }
+    .service-arrow {
+      font-size: 1.5rem; color: rgba(255,255,255,0.2);
+      transition: all 0.3s; margin-left: auto;
+    }
+    .service-item:hover .service-arrow { color: var(--platinum); transform: translateX(8px); }
+
+    /* STATS */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-block {
+      padding: 4rem 3rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      position: relative; overflow: hidden;
+    }
+    .stat-block:last-child { border-right: none; }
+    .stat-val {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(4rem, 8vw, 8rem);
+      line-height: 0.9; letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+    .stat-lbl {
+      font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--dim-grey);
+    }
+
+    /* CTA */
+    .cta-section {
+      background: var(--platinum); color: var(--black);
+      padding: 7rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .cta-left h2 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(3rem, 6vw, 6rem); line-height: 0.9;
+      letter-spacing: 0.02em; margin-bottom: 1rem;
+    }
+    .cta-left p {
+      font-size: 0.95rem; font-weight: 300;
+      color: var(--dim-grey); max-width: 38ch;
+    }
+    .btn-dark {
+      display: inline-block; padding: 1.2rem 3rem;
+      background: var(--black); color: var(--platinum);
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.2rem; letter-spacing: 0.08em;
+      text-decoration: none; transition: opacity 0.2s; white-space: nowrap;
+    }
+    .btn-dark:hover { opacity: 0.85; }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 3rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .foot-copy { font-size: 0.62rem; letter-spacing: 0.1em; color: var(--dim-grey); }
+    .foot-links { display: flex; gap: 1.5rem; }
+    .foot-links a {
+      font-size: 0.62rem; letter-spacing: 0.1em;
+      color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .foot-links a:hover { color: var(--platinum); }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav>
+    <div class="logo">Volt</div>
+    <ul class="nav-links">
+      <li><a href="#">Work</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Agency</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Start a Project</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-marquee">
+      <div class="marquee-track">
+        <span class="marquee-item">STRATEGY</span>
+        <span class="marquee-item">GROWTH</span>
+        <span class="marquee-item">CREATIVE</span>
+        <span class="marquee-item">DIGITAL</span>
+        <span class="marquee-item">STRATEGY</span>
+        <span class="marquee-item">GROWTH</span>
+        <span class="marquee-item">CREATIVE</span>
+        <span class="marquee-item">DIGITAL</span>
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Growth-Focused Digital Agency</div>
+      <h1 class="hero-title">
+        <span>WE</span>
+        <span>MAKE</span>
+        <span class="outlined">BRANDS</span>
+        <span>MOVE.</span>
+      </h1>
+      <div class="hero-bottom">
+        <p class="hero-desc">Volt is a full-service digital agency specializing in brand strategy, performance marketing, and creative campaigns that actually convert.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn-giant">See Our Work</a>
+          <span class="hero-scroll-hint">↓ Scroll to explore</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">Brand Strategy <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Performance Marketing <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Creative Direction <span class="ticker-dot"></span></span>
+      <span class="ticker-item">SEO &amp; Content <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Web &amp; Product Design <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Paid Media <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Brand Strategy <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Performance Marketing <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Creative Direction <span class="ticker-dot"></span></span>
+      <span class="ticker-item">SEO &amp; Content <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Web &amp; Product Design <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Paid Media <span class="ticker-dot"></span></span>
+    </div>
+  </div>
+
+  <section class="services">
+    <div class="services-header">
+      <h2 class="services-title">What We Do</h2>
+      <span class="services-sub">5 Core Services</span>
+    </div>
+    <div class="service-list">
+      <div class="service-item">
+        <div class="service-num">01</div>
+        <div class="service-info">
+          <div class="service-name">Brand Strategy</div>
+          <div class="service-tags">
+            <span class="service-tag">Identity</span>
+            <span class="service-tag">Positioning</span>
+            <span class="service-tag">Voice</span>
+          </div>
+        </div>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-item">
+        <div class="service-num">02</div>
+        <div class="service-info">
+          <div class="service-name">Performance Marketing</div>
+          <div class="service-tags">
+            <span class="service-tag">Paid Social</span>
+            <span class="service-tag">SEM</span>
+            <span class="service-tag">Analytics</span>
+          </div>
+        </div>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-item">
+        <div class="service-num">03</div>
+        <div class="service-info">
+          <div class="service-name">Creative Production</div>
+          <div class="service-tags">
+            <span class="service-tag">Video</span>
+            <span class="service-tag">Photo</span>
+            <span class="service-tag">Motion</span>
+          </div>
+        </div>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-item">
+        <div class="service-num">04</div>
+        <div class="service-info">
+          <div class="service-name">Web &amp; Product Design</div>
+          <div class="service-tags">
+            <span class="service-tag">UX/UI</span>
+            <span class="service-tag">Development</span>
+            <span class="service-tag">CRO</span>
+          </div>
+        </div>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-item">
+        <div class="service-num">05</div>
+        <div class="service-info">
+          <div class="service-name">Content &amp; SEO</div>
+          <div class="service-tags">
+            <span class="service-tag">Editorial</span>
+            <span class="service-tag">Technical SEO</span>
+            <span class="service-tag">Authority</span>
+          </div>
+        </div>
+        <div class="service-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-row">
+    <div class="stat-block"><div class="stat-val">240+</div><div class="stat-lbl">Brands Launched</div></div>
+    <div class="stat-block"><div class="stat-val">8.4×</div><div class="stat-lbl">Average ROAS</div></div>
+    <div class="stat-block"><div class="stat-val">12yr</div><div class="stat-lbl">In the Industry</div></div>
+  </div>
+
+  <div class="cta-section">
+    <div class="cta-left">
+      <h2>Ready to<br>grow?</h2>
+      <p>Tell us about your brand. We'll show you exactly how we'd approach it.</p>
+    </div>
+    <a href="#" class="btn-dark">Start a Conversation</a>
+  </div>
+
+  <footer>
+    <div class="foot-copy">© 2026 Volt Agency. All rights reserved.</div>
+    <div class="foot-links">
+      <a href="#">Privacy</a><a href="#">Work</a><a href="#">Careers</a><a href="#">Instagram</a>
+    </div>
+  </footer>
+
+  <script>
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      setTimeout(() => {
+        ring.style.left = e.clientX + 'px';
+        ring.style.top = e.clientY + 'px';
+      }, 60);
+    });
+  </script>
+</body>
+</html>

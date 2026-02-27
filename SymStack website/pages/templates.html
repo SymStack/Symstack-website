@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Templates — SYMSTACK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── PALETTE ── */
+    :root {
+      --black:        #000000;
+      --dim-grey:     #66666e;
+      --rosy-granite: #9999a1;
+      --alabaster:    #e6e6e9;
+      --platinum:     #f4f4f6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--platinum);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ────────────────────────────────
+       NOTICE BAR
+    ──────────────────────────────── */
+    .notice-bar {
+      background: var(--black);
+      padding: 1rem 3rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+    .notice-label {
+      flex-shrink: 0;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rosy-granite);
+      padding-top: 0.1rem;
+    }
+    .notice-text {
+      font-size: 0.82rem;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--rosy-granite);
+    }
+    .notice-text strong {
+      color: var(--platinum);
+      font-weight: 600;
+    }
+
+    /* ────────────────────────────────
+       NAV
+    ──────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--platinum);
+      border-bottom: 1px solid var(--alabaster);
+      padding: 1.1rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      text-decoration: none;
+      color: var(--black);
+    }
+    .nav-brand-flex {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .nav-sub {
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rosy-granite);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--dim-grey);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--black); }
+    .nav-links a.active { color: var(--black); font-weight: 700; }
+    .nav-cta {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.6rem 1.5rem;
+      background: var(--black);
+      color: var(--platinum);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.82; }
+
+    /* ────────────────────────────────
+       HERO
+    ──────────────────────────────── */
+    .hero {
+      padding: 5rem 3rem 4rem;
+      border-bottom: 1px solid var(--alabaster);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-pattern {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 45%;
+      background-image: radial-gradient(circle at 1.5px 1.5px, rgba(0,0,0,0.08) 1.5px, transparent 0);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rosy-granite);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+      max-width: 18ch;
+    }
+    .hero-desc {
+      font-size: 0.975rem;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--dim-grey);
+      max-width: 58ch;
+      margin-bottom: 2.5rem;
+    }
+    .hero-pills {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--alabaster);
+      background: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--dim-grey);
+    }
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--rosy-granite);
+      flex-shrink: 0;
+    }
+
+    /* ────────────────────────────────
+       FILTERS (sticky below nav)
+    ──────────────────────────────── */
+    .filters {
+      position: sticky;
+      top: 60px;
+      z-index: 150;
+      background: #fff;
+      border-bottom: 1px solid var(--alabaster);
+      padding: 1rem 3rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .filter-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rosy-granite);
+      margin-right: 0.3rem;
+      white-space: nowrap;
+    }
+    .filter-btn {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.42rem 0.95rem;
+      border: 1px solid var(--alabaster);
+      background: none;
+      color: var(--dim-grey);
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .filter-btn:hover { border-color: var(--black); color: var(--black); }
+    .filter-btn.active { background: var(--black); color: var(--platinum); border-color: var(--black); }
+    .filter-sep {
+      width: 1px;
+      height: 22px;
+      background: var(--alabaster);
+      flex-shrink: 0;
+    }
+    .filter-count {
+      margin-left: auto;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--rosy-granite);
+      white-space: nowrap;
+    }
+    .filter-count strong { color: var(--black); font-weight: 700; }
+
+    /* ────────────────────────────────
+       LOCAL SERVER HINT
+    ──────────────────────────────── */
+    .server-hint {
+      display: none;
+      margin: 1.5rem 3rem 0;
+      padding: 0.9rem 1.25rem;
+      border: 1px solid var(--alabaster);
+      background: #fff;
+      font-size: 0.78rem;
+      color: var(--dim-grey);
+      line-height: 1.6;
+    }
+    .server-hint code {
+      background: var(--alabaster);
+      padding: 0.1rem 0.4rem;
+      font-size: 0.75rem;
+      border-radius: 2px;
+    }
+
+    /* ────────────────────────────────
+       GRID
+    ──────────────────────────────── */
+    .grid-section { padding: 2.5rem 3rem 4rem; }
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    /* ────────────────────────────────
+       TEMPLATE CARD
+    ──────────────────────────────── */
+    .template-card {
+      background: #fff;
+      border: 1px solid var(--alabaster);
+      overflow: hidden;
+      transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
+    }
+    .template-card:hover {
+      border-color: var(--rosy-granite);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.09);
+      transform: translateY(-3px);
+    }
+    .template-card.hidden { display: none; }
+
+    /* iframe preview */
+    .preview-wrap {
+      position: relative;
+      overflow: hidden;
+      background: var(--alabaster);
+    }
+    .preview-wrap iframe {
+      border: none;
+      pointer-events: none;
+      display: block;
+      transform-origin: top left;
+    }
+    /* loading placeholder */
+    .preview-loader {
+      position: absolute;
+      inset: 0;
+      background: var(--alabaster);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: opacity 0.4s;
+    }
+    .preview-loader.loaded { opacity: 0; pointer-events: none; }
+    .loader-text {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rosy-granite);
+    }
+    /* hover overlay */
+    .preview-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0);
+      transition: background 0.3s;
+      z-index: 3;
+    }
+    .preview-wrap:hover .preview-overlay { background: rgba(0,0,0,0.38); }
+    .preview-open {
+      display: inline-block;
+      padding: 0.7rem 1.6rem;
+      background: var(--platinum);
+      color: var(--black);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .preview-wrap:hover .preview-open {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* card body */
+    .card-body {
+      padding: 1.25rem 1.5rem 1.6rem;
+      border-top: 1px solid var(--alabaster);
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.7rem;
+    }
+    .card-num {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--rosy-granite);
+    }
+    /* style badges */
+    .badge {
+      font-size: 0.57rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.55rem;
+    }
+    .badge-minimal   { background: var(--platinum); color: var(--dim-grey); border: 1px solid var(--alabaster); }
+    .badge-bold      { background: var(--black); color: var(--platinum); }
+    .badge-corporate { background: var(--alabaster); color: var(--dim-grey); }
+    .badge-playful   { background: var(--rosy-granite); color: #fff; }
+    .badge-light     { background: #fff; color: var(--rosy-granite); border: 1px solid var(--alabaster); }
+    .badge-dark      { background: #111; color: var(--rosy-granite); }
+
+    .card-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.2rem;
+    }
+    .card-industry {
+      font-size: 0.75rem;
+      color: var(--rosy-granite);
+      margin-bottom: 1.2rem;
+    }
+    .card-link {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--black);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: gap 0.2s;
+    }
+    .card-link:hover { gap: 0.65rem; }
+    .card-link::after { content: '→'; }
+
+    /* no results */
+    .no-results {
+      grid-column: 1 / -1;
+      padding: 5rem 2rem;
+      text-align: center;
+      display: none;
+    }
+    .no-results.visible { display: block; }
+    .no-results h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .no-results p { font-size: 0.9rem; color: var(--dim-grey); }
+
+    /* ────────────────────────────────
+       FOOTER
+    ──────────────────────────────── */
+    footer {
+      background: var(--black);
+      color: var(--platinum);
+      padding: 3.5rem 3rem 2.5rem;
+    }
+    .foot-upper {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 3rem;
+    }
+    .foot-brand-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .foot-brand-desc {
+      font-size: 0.82rem;
+      font-weight: 400;
+      line-height: 1.75;
+      color: var(--rosy-granite);
+      max-width: 34ch;
+    }
+    .foot-col h4 {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rosy-granite);
+      margin-bottom: 1.25rem;
+    }
+    .foot-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .foot-col a {
+      font-size: 0.82rem;
+      color: var(--dim-grey);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .foot-col a:hover { color: var(--platinum); }
+    .foot-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--dim-grey);
+    }
+
+    /* ────────────────────────────────
+       RESPONSIVE
+    ──────────────────────────────── */
+    @media (max-width: 1024px) {
+      .template-grid { grid-template-columns: repeat(2, 1fr); }
+      nav, .filters { padding: 1rem 1.5rem; }
+      .hero, .grid-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .notice-bar { padding: 0.75rem 1.5rem; }
+    }
+
+    @media (max-width: 768px) {
+      .template-grid { grid-template-columns: 1fr; }
+      .filters { top: 70px; flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .filter-count { margin-left: 0; }
+      .foot-upper { grid-template-columns: 1fr; gap: 2rem; }
+      .hero h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NOTICE BAR ── -->
+  <div class="notice-bar" role="note" aria-label="Important notice">
+    <span class="notice-label">ℹ Note.</span>
+    <p class="notice-text">
+      <strong>All colors, labels, tabs and text will be customized for your business.</strong>
+      This is a showcase to help you decide what layout/structure you prefer for your website.
+    </p>
+  </div>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a href="../index.html" class="nav-brand">
+      <div class="nav-brand-flex">
+        <span style="color: #00d4ff; font-size: 1.2rem;">◈</span>
+        <span class="nav-logo">SYMSTACK</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="templates.html" class="active">Templates</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about-us.html">About Us</a></li>
+      <li><a href="contact-us.html">Contact</a></li>
+    </ul>
+    <a href="contact-us.html" class="nav-cta">Get In Touch</a>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="hero-eyebrow">Template Showcase — 15 Designs</div>
+    <h1>Find your<br>perfect layout.</h1>
+    <p class="hero-desc">
+      Browse 15 professionally designed website templates across a range of industries and styles.
+      Use the filters to narrow down what feels right for your brand — then open any template to explore it in full.
+    </p>
+    <div class="hero-pills">
+      <div class="pill"><div class="pill-dot"></div>15 Templates</div>
+      <div class="pill"><div class="pill-dot"></div>4 Design Styles</div>
+      <div class="pill"><div class="pill-dot"></div>Light &amp; Dark Themes</div>
+      <div class="pill"><div class="pill-dot"></div>Fully Customisable</div>
+    </div>
+  </section>
+
+  <!-- ── FILTERS ── -->
+  <div class="filters" id="filters" role="toolbar" aria-label="Filter templates">
+    <div class="filter-group" role="group" aria-label="Filter by style">
+      <span class="filter-label">Style</span>
+      <button class="filter-btn active" data-style="all" aria-pressed="true">All</button>
+      <button class="filter-btn" data-style="minimal" aria-pressed="false">Minimal</button>
+      <button class="filter-btn" data-style="bold" aria-pressed="false">Bold</button>
+      <button class="filter-btn" data-style="corporate" aria-pressed="false">Corporate</button>
+      <button class="filter-btn" data-style="playful" aria-pressed="false">Playful</button>
+    </div>
+    <div class="filter-sep" aria-hidden="true"></div>
+    <div class="filter-group" role="group" aria-label="Filter by theme">
+      <span class="filter-label">Theme</span>
+      <button class="filter-btn active" data-theme="all" aria-pressed="true">All</button>
+      <button class="filter-btn" data-theme="light" aria-pressed="false">Light</button>
+      <button class="filter-btn" data-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+    <div class="filter-count" aria-live="polite">
+      Showing <strong id="visibleCount">15</strong> of <span id="totalCount">15</span>
+    </div>
+  </div>
+
+  <!-- ── SERVER HINT (shown only on file:// protocol) ── -->
+  <div class="server-hint" id="serverHint" role="alert">
+    <strong>Tip:</strong> Live previews work best when served over a local server. In VS Code, install
+    <code>Live Server</code> and click <code>Go Live</code> — or drag this folder to
+    <a href="https://app.netlify.com/drop" target="_blank" rel="noopener" style="color:var(--black)">Netlify Drop</a>
+    for an instant shareable link.
+  </div>
+
+  <!-- ── TEMPLATE GRID ── -->
+  <section class="grid-section" aria-label="Template gallery">
+    <div class="template-grid" id="templateGrid">
+      <!-- Cards built by JS -->
+      <div class="no-results" id="noResults" aria-live="polite">
+        <h3>No templates match</h3>
+        <p>Try adjusting the filters above to see more results.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="foot-upper">
+      <div>
+        <div class="foot-brand-name">◈ SYMSTACK</div>
+        <p class="foot-brand-desc">
+          Beautiful websites. Real results. Affordable pricing.
+        </p>
+      </div>
+      <div class="foot-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="templates.html">Templates</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="contact-us.html">Get a Quote</a></li>
+          <li><a href="contact-us.html">Book a Call</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 SYMSTACK. All rights reserved.</span>
+      <span>Building Tomorrow.</span>
+    </div>
+  </footer>
+
+  <script>
+    /* ────────────────────────────────────
+       TEMPLATE DATA
+    ──────────────────────────────────── */
+    const TEMPLATES = [
+      { num: '01', name: 'SaaS / Tech Landing',    industry: 'Technology',       style: 'minimal',   theme: 'dark',  path: './template-samples/01-saas-tech/index.html' },
+      { num: '02', name: 'Creative Portfolio',      industry: 'Creative Services',style: 'bold',      theme: 'light', path: './template-samples/02-portfolio/index.html' },
+      { num: '03', name: 'Law Firm',                industry: 'Legal Services',   style: 'corporate', theme: 'light', path: './template-samples/03-law-firm/index.html' },
+      { num: '04', name: 'Restaurant',              industry: 'Food & Dining',    style: 'playful',   theme: 'dark',  path: './template-samples/04-restaurant/index.html' },
+      { num: '05', name: 'E-Commerce Store',        industry: 'Retail',           style: 'minimal',   theme: 'light', path: './template-samples/05-ecommerce/index.html' },
+      { num: '06', name: 'Marketing Agency',        industry: 'Agency',           style: 'bold',      theme: 'dark',  path: './template-samples/06-agency/index.html' },
+      { num: '07', name: 'Healthcare',              industry: 'Medical',          style: 'corporate', theme: 'light', path: './template-samples/07-healthcare/index.html' },
+      { num: '08', name: 'Photography Studio',      industry: 'Photography',      style: 'minimal',   theme: 'dark',  path: './template-samples/08-photography/index.html' },
+      { num: '09', name: 'Kids Education',          industry: 'Education',        style: 'playful',   theme: 'light', path: './template-samples/09-kids-education/index.html' },
+      { num: '10', name: 'Real Estate',             industry: 'Property',         style: 'corporate', theme: 'light', path: './template-samples/10-real-estate/index.html' },
+      { num: '11', name: 'Fitness & Gym',           industry: 'Health & Fitness', style: 'bold',      theme: 'dark',  path: './template-samples/11-fitness/index.html' },
+      { num: '12', name: 'Coffee Shop',             industry: 'Food & Beverage',  style: 'playful',   theme: 'light', path: './template-samples/12-coffee-shop/index.html' },
+      { num: '13', name: 'Architecture Firm',       industry: 'Architecture',     style: 'minimal',   theme: 'light', path: './template-samples/13-architecture/index.html' },
+      { num: '14', name: 'Finance / Fintech',       industry: 'Finance',          style: 'corporate', theme: 'dark',  path: './template-samples/14-finance/index.html' },
+      { num: '15', name: 'Music & Entertainment',   industry: 'Entertainment',    style: 'bold',      theme: 'dark',  path: './template-samples/15-music/index.html' },
+    ];
+
+    /* ────────────────────────────────────
+       BUILD CARDS
+    ──────────────────────────────────── */
+    function capitalise(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function buildCards() {
+      const grid     = document.getElementById('templateGrid');
+      const noResult = document.getElementById('noResults');
+
+      // Set dynamic total count
+      const totalEl = document.getElementById('totalCount');
+      if (totalEl) totalEl.textContent = TEMPLATES.length;
+      const visibleEl = document.getElementById('visibleCount');
+      if (visibleEl) visibleEl.textContent = TEMPLATES.length;
+
+      TEMPLATES.forEach(function(t) {
+        var card = document.createElement('div');
+        card.className   = 'template-card';
+        card.dataset.style = t.style;
+        card.dataset.theme = t.theme;
+
+        card.innerHTML =
+          '<div class="preview-wrap" data-wrapid="' + t.num + '">' +
+            '<iframe' +
+              ' data-src="' + t.path + '"' +
+              ' title="Live preview: ' + t.name + '"' +
+              ' scrolling="no"' +
+              ' tabindex="-1"' +
+              ' aria-hidden="true"' +
+            '></iframe>' +
+            '<div class="preview-loader" id="loader-' + t.num + '">' +
+              '<span class="loader-text">Loading preview…</span>' +
+            '</div>' +
+            '<div class="preview-overlay">' +
+              '<a href="' + t.path + '" target="_blank" rel="noopener" class="preview-open">Open Template ↗</a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="card-meta">' +
+              '<span class="card-num">' + t.num + '</span>' +
+              '<span class="badge badge-' + t.style + '">' + capitalise(t.style) + '</span>' +
+              '<span class="badge badge-' + t.theme + '">' + capitalise(t.theme) + '</span>' +
+            '</div>' +
+            '<div class="card-name">' + t.name + '</div>' +
+            '<div class="card-industry">' + t.industry + '</div>' +
+            '<a href="' + t.path + '" target="_blank" rel="noopener" class="card-link">Open Template</a>' +
+          '</div>';
+
+        grid.insertBefore(card, noResult);
+      });
+    }
+
+    /* ────────────────────────────────────
+       SCALE IFRAMES TO FIT CARDS
+    ──────────────────────────────────── */
+    const TEMPLATE_WIDTH  = 1440;
+    const TEMPLATE_HEIGHT = 880;
+
+    function scaleIframes() {
+      document.querySelectorAll('.preview-wrap').forEach(function(wrap) {
+        var iframe = wrap.querySelector('iframe');
+        if (!iframe) return;
+        var scale = wrap.offsetWidth / TEMPLATE_WIDTH;
+        iframe.style.width           = TEMPLATE_WIDTH + 'px';
+        iframe.style.height          = TEMPLATE_HEIGHT + 'px';
+        iframe.style.transform       = 'scale(' + scale + ')';
+        iframe.style.transformOrigin = 'top left';
+        wrap.style.height            = Math.round(TEMPLATE_HEIGHT * scale) + 'px';
+      });
+    }
+
+    /* ────────────────────────────────────
+       LAZY-LOAD IFRAMES (IntersectionObserver)
+    ──────────────────────────────────── */
+    function initLazyLoad() {
+      if (!('IntersectionObserver' in window)) {
+        // Fallback: load all immediately
+        document.querySelectorAll('iframe[data-src]').forEach(function(iframe) {
+          iframe.src = iframe.dataset.src;
+        });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) return;
+          var iframe = entry.target;
+          if (iframe.dataset.loaded) return;
+          iframe.dataset.loaded = 'true';
+          iframe.src = iframe.dataset.src;
+          iframe.addEventListener('load', function() {
+            var wrap = iframe.closest('[data-wrapid]');
+            if (!wrap) return;
+            var loader = document.getElementById('loader-' + wrap.dataset.wrapid);
+            if (loader) loader.classList.add('loaded');
+          }, { once: true });
+          observer.unobserve(iframe);
+        });
+      }, { rootMargin: '300px' });
+
+      document.querySelectorAll('iframe[data-src]').forEach(function(iframe) {
+        observer.observe(iframe);
+      });
+    }
+
+    /* ────────────────────────────────────
+       FILTERS
+    ──────────────────────────────────── */
+    let activeStyle = 'all';
+    let activeTheme = 'all';
+
+    function applyFilters() {
+      var cards   = document.querySelectorAll('.template-card');
+      var visible = 0;
+
+      cards.forEach(function(card) {
+        var styleOk = activeStyle === 'all' || card.dataset.style === activeStyle;
+        var themeOk = activeTheme === 'all' || card.dataset.theme === activeTheme;
+        var show    = styleOk && themeOk;
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+
+      document.getElementById('visibleCount').textContent = visible;
+      document.getElementById('noResults').classList.toggle('visible', visible === 0);
+    }
+
+    function initFilters() {
+      // Style buttons — scoped to #filters to avoid matching card [data-style] attributes
+      document.querySelectorAll('#filters [data-style]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          activeStyle = btn.dataset.style;
+          document.querySelectorAll('#filters [data-style]').forEach(function(b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          applyFilters();
+        });
+      });
+
+      // Theme buttons — scoped to #filters to avoid matching card [data-theme] attributes
+      document.querySelectorAll('#filters [data-theme]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          activeTheme = btn.dataset.theme;
+          document.querySelectorAll('#filters [data-theme]').forEach(function(b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          applyFilters();
+        });
+      });
+    }
+
+    /* ────────────────────────────────────
+       STICKY FILTER POSITION
+       (offsets below nav so they don't overlap)
+    ──────────────────────────────────── */
+    function updateFilterTop() {
+      var nav     = document.querySelector('nav');
+      var filters = document.getElementById('filters');
+      if (nav && filters) {
+        filters.style.top = nav.offsetHeight + 'px';
+      }
+    }
+
+    /* ────────────────────────────────────
+       FILE:// PROTOCOL HINT
+    ──────────────────────────────────── */
+    function checkProtocol() {
+      if (window.location.protocol === 'file:') {
+        document.getElementById('serverHint').style.display = 'block';
+      }
+    }
+
+    /* ────────────────────────────────────
+       INIT
+    ──────────────────────────────────── */
+    document.addEventListener('DOMContentLoaded', function() {
+      buildCards();
+      requestAnimationFrame(scaleIframes);
+      initLazyLoad();
+      initFilters();
+      updateFilterTop();
+      checkProtocol();
+
+      window.addEventListener('resize', function() {
+        requestAnimationFrame(scaleIframes);
+        updateFilterTop();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elara Voss — Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400;1,6..96,700&family=Raleway:wght@200;300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #000000;
+      --dim-grey: #66666e;
+      --rosy-granite: #9999a1;
+      --alabaster: #e6e6e9;
+      --platinum: #f4f4f6;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--black);
+      color: var(--platinum);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 2rem 3.5rem;
+    }
+    .logo {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 1.1rem; font-weight: 400; letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .logo em { font-style: italic; font-weight: 400; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--rosy-granite); text-decoration: none; transition: color 0.3s;
+      font-weight: 300;
+    }
+    .nav-links a:hover { color: var(--platinum); }
+    .nav-inquiry {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--platinum); text-decoration: none; font-weight: 300;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 1px; transition: border-color 0.3s;
+    }
+    .nav-inquiry:hover { border-color: var(--platinum); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      position: relative;
+    }
+    .hero-col {
+      position: relative; overflow: hidden;
+    }
+    .hero-col-bg {
+      position: absolute; inset: 0;
+      background: var(--dim-grey); opacity: 0.08;
+    }
+    .hero-col:nth-child(2) .hero-col-bg { opacity: 0.12; }
+    .hero-col:nth-child(3) .hero-col-bg { opacity: 0.06; }
+    .hero-center {
+      grid-column: 1 / -1;
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 2rem;
+      z-index: 10;
+    }
+    .hero-eyebrow {
+      font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--rosy-granite); margin-bottom: 2.5rem; font-weight: 300;
+      animation: fadeIn 1.2s ease both;
+    }
+    .hero-title {
+      font-family: 'Bodoni Moda', serif;
+      font-size: clamp(3.5rem, 8vw, 9rem);
+      font-weight: 400; line-height: 0.9;
+      letter-spacing: -0.02em; margin-bottom: 2rem;
+      animation: fadeIn 1.2s ease 0.2s both;
+    }
+    .hero-title em { font-style: italic; display: block; font-weight: 400; }
+    .hero-sub {
+      font-size: 0.82rem; font-weight: 200; letter-spacing: 0.08em;
+      color: var(--rosy-granite); margin-bottom: 3rem;
+      animation: fadeIn 1.2s ease 0.4s both;
+    }
+    .hero-cta {
+      display: flex; gap: 2rem; align-items: center;
+      animation: fadeIn 1.2s ease 0.6s both;
+    }
+    .btn-outline-light {
+      display: inline-block; padding: 0.8rem 2.2rem;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--platinum); text-decoration: none;
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      font-weight: 300; transition: all 0.3s;
+    }
+    .btn-outline-light:hover { background: var(--platinum); color: var(--black); border-color: var(--platinum); }
+    .hero-link {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--rosy-granite); text-decoration: none; font-weight: 300;
+      transition: color 0.3s;
+    }
+    .hero-link:hover { color: var(--platinum); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+      z-index: 10;
+    }
+    .scroll-text { font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--dim-grey); }
+    .scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, transparent, var(--dim-grey)); }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+    /* DIVIDER */
+    .divider { height: 1px; background: rgba(255,255,255,0.07); }
+
+    /* PORTFOLIO GRID */
+    .portfolio { padding: 5rem 2rem; }
+    .port-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 2.5rem; padding: 0 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07); padding-bottom: 1.5rem;
+    }
+    .port-title {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 1.5rem; font-weight: 400; font-style: italic;
+    }
+    .port-count { font-size: 0.6rem; letter-spacing: 0.2em; color: var(--rosy-granite); text-transform: uppercase; }
+    .port-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 4px;
+    }
+    .port-item {
+      background: #0d0d0d; overflow: hidden;
+      position: relative; cursor: pointer;
+      transition: opacity 0.4s;
+    }
+    .port-item:hover { opacity: 0.85; }
+    .port-item:hover .port-overlay { opacity: 1; }
+    .port-item.wide { grid-column: span 7; aspect-ratio: 16/10; }
+    .port-item.narrow { grid-column: span 5; aspect-ratio: 5/7; }
+    .port-item.med { grid-column: span 4; aspect-ratio: 4/3; }
+    .port-item.large { grid-column: span 8; aspect-ratio: 8/5; }
+    .port-bg {
+      position: absolute; inset: 0;
+      background: var(--dim-grey); opacity: 0.12;
+    }
+    .port-overlay {
+      position: absolute; inset: 0;
+      display: flex; align-items: flex-end; padding: 1.5rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .port-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--platinum); font-weight: 300; }
+
+    /* ABOUT */
+    .about {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .about-left {
+      padding: 6rem 3.5rem;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .about-left h2 {
+      font-family: 'Bodoni Moda', serif;
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      font-weight: 400; font-style: italic; line-height: 1.2;
+      margin-bottom: 2rem;
+    }
+    .about-left p {
+      font-size: 0.9rem; font-weight: 300; line-height: 1.85;
+      color: var(--dim-grey); max-width: 46ch; margin-bottom: 2.5rem;
+    }
+    .about-right { padding: 6rem 3.5rem; }
+    .about-right h3 {
+      font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--rosy-granite); margin-bottom: 2rem;
+    }
+    .service-line {
+      display: flex; justify-content: space-between;
+      padding: 1.25rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.88rem; font-weight: 300;
+    }
+    .service-line:last-child { border-bottom: none; }
+    .service-price { color: var(--rosy-granite); font-size: 0.8rem; }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 3.5rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .foot-copy { font-size: 0.6rem; letter-spacing: 0.12em; color: var(--dim-grey); }
+    .foot-links { display: flex; gap: 2rem; }
+    .foot-links a {
+      font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--dim-grey); text-decoration: none; transition: color 0.3s;
+    }
+    .foot-links a:hover { color: var(--platinum); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><em>Elara</em> Voss</div>
+    <ul class="nav-links">
+      <li><a href="#">Portfolio</a></li>
+      <li><a href="#">Weddings</a></li>
+      <li><a href="#">Editorial</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <a href="#" class="nav-inquiry">Book an Inquiry</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-col"><div class="hero-col-bg"></div></div>
+    <div class="hero-col"><div class="hero-col-bg"></div></div>
+    <div class="hero-col"><div class="hero-col-bg"></div></div>
+    <div class="hero-center">
+      <div class="hero-eyebrow">Fine Art Photography · Est. 2011</div>
+      <h1 class="hero-title">
+        Light.<br>
+        <em>Stillness.</em><br>
+        Truth.
+      </h1>
+      <p class="hero-sub">Documentary · Editorial · Fine Art · Weddings</p>
+      <div class="hero-cta">
+        <a href="#" class="btn-outline-light">View Portfolio</a>
+        <a href="#" class="hero-link">Book a Session</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-text">Scroll</div>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="portfolio">
+    <div class="port-header">
+      <h2 class="port-title">Selected Work</h2>
+      <span class="port-count">2024 – 2026</span>
+    </div>
+    <div class="port-grid">
+      <div class="port-item wide">
+        <div class="port-bg"></div>
+        <div class="port-overlay"><span class="port-label">The Selin Wedding · Istanbul</span></div>
+      </div>
+      <div class="port-item narrow">
+        <div class="port-bg"></div>
+        <div class="port-overlay"><span class="port-label">Portrait Series Vol. III</span></div>
+      </div>
+      <div class="port-item med">
+        <div class="port-bg"></div>
+        <div class="port-overlay"><span class="port-label">Editorial · Vogue Italia</span></div>
+      </div>
+      <div class="port-item med">
+        <div class="port-bg"></div>
+        <div class="port-overlay"><span class="port-label">Still Life · Winter</span></div>
+      </div>
+      <div class="port-item med">
+        <div class="port-bg"></div>
+        <div class="port-overlay"><span class="port-label">Architecture · Oslo</span></div>
+      </div>
+      <div class="port-item large">
+        <div class="port-bg"></div>
+        <div class="port-overlay"><span class="port-label">The Harmon Wedding · Vermont</span></div>
+      </div>
+      <div class="port-item narrow">
+        <div class="port-bg"></div>
+        <div class="port-overlay"><span class="port-label">Fine Art Series II</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about-left">
+      <h2>Every frame is a decision. Every image, a conversation.</h2>
+      <p>I'm Elara — a Berlin-based fine art and documentary photographer. For over a decade, I've been chasing light around the world, making images that live between the beautiful and the honest.</p>
+      <a href="#" class="btn-outline-light">Read My Story</a>
+    </div>
+    <div class="about-right">
+      <h3>Services &amp; Starting Prices</h3>
+      <div class="service-line"><span>Wedding Photography</span><span class="service-price">From $4,500</span></div>
+      <div class="service-line"><span>Editorial Session</span><span class="service-price">From $1,800</span></div>
+      <div class="service-line"><span>Portrait Session</span><span class="service-price">From $650</span></div>
+      <div class="service-line"><span>Commercial / Brand</span><span class="service-price">From $2,200</span></div>
+      <div class="service-line"><span>Fine Art Print (signed)</span><span class="service-price">From $320</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-copy">© 2026 Elara Voss Photography · Berlin, Germany</div>
+    <div class="foot-links">
+      <a href="#">Instagram</a><a href="#">Behance</a><a href="#">Shop Prints</a><a href="#">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

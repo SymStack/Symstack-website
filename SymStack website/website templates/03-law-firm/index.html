@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hargrove &amp; Sinclair — Counsel at Law</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #000000;
+      --dim-grey: #66666e;
+      --rosy-granite: #9999a1;
+      --alabaster: #e6e6e9;
+      --platinum: #f4f4f6;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--platinum);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      padding: 0.6rem 4rem;
+      background: var(--black);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .topbar-text {
+      font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--rosy-granite);
+    }
+    .topbar-contact {
+      display: flex; gap: 2rem;
+    }
+    .topbar-contact a {
+      font-size: 0.65rem; letter-spacing: 0.12em;
+      color: var(--rosy-granite); text-decoration: none; transition: color 0.2s;
+    }
+    .topbar-contact a:hover { color: var(--platinum); }
+
+    /* NAV */
+    nav {
+      padding: 1.5rem 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--alabaster);
+      background: var(--platinum);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 600; letter-spacing: 0.05em;
+    }
+    .logo-ampersand { font-style: italic; font-weight: 300; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--black); }
+    .nav-cta {
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.7rem 1.8rem;
+      border: 1px solid var(--black);
+      color: var(--black); text-decoration: none; transition: all 0.25s;
+    }
+    .nav-cta:hover { background: var(--black); color: var(--platinum); }
+
+    /* HERO */
+    .hero {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 82vh;
+    }
+    .hero-left {
+      padding: 6rem 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+      border-right: 1px solid var(--alabaster);
+    }
+    .hero-est {
+      font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--rosy-granite); margin-bottom: 3rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .hero-est::before, .hero-est::after {
+      content: ''; flex: 1; height: 1px; background: var(--alabaster); max-width: 3rem;
+    }
+    .hero-left h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 4.5vw, 5rem);
+      font-weight: 300; line-height: 1.1; letter-spacing: -0.01em;
+      margin-bottom: 2.5rem;
+    }
+    .hero-left h1 em {
+      font-style: italic; display: block; font-weight: 300;
+    }
+    .hero-left p {
+      font-size: 0.875rem; line-height: 1.85; font-weight: 300;
+      color: var(--dim-grey); max-width: 44ch; margin-bottom: 3rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; }
+    .btn-filled {
+      display: inline-block; padding: 0.85rem 2rem;
+      background: var(--black); color: var(--platinum);
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .btn-filled:hover { opacity: 0.82; }
+    .btn-outline {
+      display: inline-block; padding: 0.85rem 2rem;
+      border: 1px solid var(--alabaster); color: var(--dim-grey);
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.25s;
+    }
+    .btn-outline:hover { border-color: var(--black); color: var(--black); }
+    .hero-right {
+      background: var(--black);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-right-bg {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(255,255,255,0.015) 0px,
+        rgba(255,255,255,0.015) 1px,
+        transparent 1px,
+        transparent 40px
+      );
+    }
+    .hero-quote {
+      position: relative; z-index: 1;
+    }
+    .hero-quote blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 2.5vw, 2.2rem);
+      font-style: italic; font-weight: 300;
+      color: var(--platinum); line-height: 1.5; margin-bottom: 1.5rem;
+    }
+    .hero-quote cite {
+      font-size: 0.65rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--rosy-granite);
+    }
+
+    /* PRACTICE AREAS */
+    .practice { padding: 6rem 4rem; }
+    .sec-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-bottom: 1.5rem; border-bottom: 1px solid var(--alabaster);
+      margin-bottom: 3rem;
+    }
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 400; letter-spacing: -0.01em;
+    }
+    .sec-num { font-size: 0.65rem; letter-spacing: 0.15em; color: var(--rosy-granite); }
+    .practice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--alabaster); }
+    .practice-card {
+      background: var(--platinum); padding: 2.5rem;
+      transition: background 0.3s;
+    }
+    .practice-card:hover { background: var(--black); }
+    .practice-card:hover .pc-title,
+    .practice-card:hover .pc-desc,
+    .practice-card:hover .pc-link { color: var(--platinum); }
+    .practice-card:hover .pc-link { border-color: rgba(255,255,255,0.2); }
+    .pc-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; font-weight: 300; font-style: italic;
+      color: var(--alabaster); margin-bottom: 1.5rem;
+      transition: color 0.3s;
+    }
+    .practice-card:hover .pc-num { color: rgba(255,255,255,0.15); }
+    .pc-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 600; margin-bottom: 0.75rem;
+      transition: color 0.3s;
+    }
+    .pc-desc {
+      font-size: 0.8rem; line-height: 1.75; color: var(--dim-grey);
+      margin-bottom: 1.5rem; transition: color 0.3s;
+    }
+    .pc-link {
+      font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--dim-grey); text-decoration: none;
+      border-bottom: 1px solid var(--alabaster);
+      padding-bottom: 0.15rem; transition: all 0.3s;
+    }
+
+    /* STATS */
+    .stats {
+      background: var(--black); color: var(--platinum);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .stat {
+      padding: 3.5rem 4rem;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem; font-weight: 300; font-style: italic;
+      color: var(--platinum); line-height: 1;
+    }
+    .stat-lbl {
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--rosy-granite); margin-top: 0.5rem;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 4rem;
+      border-top: 1px solid var(--alabaster);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .foot-copy { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--rosy-granite); }
+    .foot-links { display: flex; gap: 2rem; }
+    .foot-links a {
+      font-size: 0.65rem; letter-spacing: 0.1em;
+      color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .foot-links a:hover { color: var(--black); }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-text">New York · London · Hong Kong</div>
+    <div class="topbar-contact">
+      <a href="#">+1 (212) 555-0180</a>
+      <a href="#">counsel@hargrovesinclair.com</a>
+    </div>
+  </div>
+
+  <nav>
+    <div class="logo">Hargrove <span class="logo-ampersand">&amp;</span> Sinclair</div>
+    <ul class="nav-links">
+      <li><a href="#">Practice Areas</a></li>
+      <li><a href="#">Our Firm</a></li>
+      <li><a href="#">Attorneys</a></li>
+      <li><a href="#">Insights</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Schedule Consultation</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-est">Established 1988</div>
+      <h1>The law,<br><em>in your corner.</em></h1>
+      <p>We represent individuals, corporations, and institutions across the world's most complex legal challenges. Precision. Integrity. Results.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-filled">Our Practice Areas</a>
+        <a href="#" class="btn-outline">Meet the Team</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-bg"></div>
+      <div class="hero-quote">
+        <blockquote>"Justice delayed is justice denied — we ensure neither happens to our clients."</blockquote>
+        <cite>— James R. Hargrove, Founding Partner</cite>
+      </div>
+    </div>
+  </section>
+
+  <section class="practice">
+    <div class="sec-header">
+      <h2 class="sec-title">Practice Areas</h2>
+      <span class="sec-num">Six Areas of Excellence</span>
+    </div>
+    <div class="practice-grid">
+      <div class="practice-card">
+        <div class="pc-num">I.</div>
+        <h3 class="pc-title">Corporate &amp; M&amp;A</h3>
+        <p class="pc-desc">Strategic counsel for mergers, acquisitions, and complex transactions across domestic and international markets.</p>
+        <a href="#" class="pc-link">Learn More</a>
+      </div>
+      <div class="practice-card">
+        <div class="pc-num">II.</div>
+        <h3 class="pc-title">Litigation &amp; Dispute</h3>
+        <p class="pc-desc">Fearless advocacy in trial courts, appellate courts, and arbitration forums across every major jurisdiction.</p>
+        <a href="#" class="pc-link">Learn More</a>
+      </div>
+      <div class="practice-card">
+        <div class="pc-num">III.</div>
+        <h3 class="pc-title">Intellectual Property</h3>
+        <p class="pc-desc">Protecting innovation through comprehensive IP strategy — patents, trademarks, trade secrets, and enforcement.</p>
+        <a href="#" class="pc-link">Learn More</a>
+      </div>
+      <div class="practice-card">
+        <div class="pc-num">IV.</div>
+        <h3 class="pc-title">Real Estate &amp; Land</h3>
+        <p class="pc-desc">Full-service counsel for commercial development, acquisitions, financing, and complex land use matters.</p>
+        <a href="#" class="pc-link">Learn More</a>
+      </div>
+      <div class="practice-card">
+        <div class="pc-num">V.</div>
+        <h3 class="pc-title">Employment Law</h3>
+        <p class="pc-desc">Representing employers and senior executives through complex employment agreements, disputes, and investigations.</p>
+        <a href="#" class="pc-link">Learn More</a>
+      </div>
+      <div class="practice-card">
+        <div class="pc-num">VI.</div>
+        <h3 class="pc-title">Estate &amp; Private Wealth</h3>
+        <p class="pc-desc">Tailored wealth preservation, trust structure, and estate planning for high-net-worth families and institutions.</p>
+        <a href="#" class="pc-link">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-val">38</div><div class="stat-lbl">Years of Practice</div></div>
+    <div class="stat"><div class="stat-val">94%</div><div class="stat-lbl">Success Rate</div></div>
+    <div class="stat"><div class="stat-val">120+</div><div class="stat-lbl">Attorneys</div></div>
+    <div class="stat"><div class="stat-val">$2.4B</div><div class="stat-lbl">Deals Closed</div></div>
+  </div>
+
+  <footer>
+    <div class="foot-copy">© 2026 Hargrove &amp; Sinclair LLP. All rights reserved.</div>
+    <div class="foot-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">Careers</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ledger — Intelligent Personal Finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #000000;
+      --dim-grey: #66666e;
+      --rosy-granite: #9999a1;
+      --alabaster: #e6e6e9;
+      --platinum: #f4f4f6;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background: var(--black);
+      color: var(--platinum);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(0,0,0,0.92);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      backdrop-filter: blur(12px);
+    }
+    .logo {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1rem; font-weight: 500; letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem; letter-spacing: 0.06em;
+      color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--platinum); }
+    .nav-right { display: flex; gap: 0.75rem; }
+    .nav-signin {
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em;
+      padding: 0.55rem 1.3rem;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--platinum); text-decoration: none; transition: all 0.2s;
+    }
+    .nav-signin:hover { border-color: var(--platinum); }
+    .nav-start {
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em;
+      padding: 0.55rem 1.3rem;
+      background: var(--platinum); color: var(--black);
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .nav-start:hover { opacity: 0.88; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: flex-start; justify-content: center;
+      padding: 8rem 4rem 5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .hero-glow {
+      position: absolute; top: -20%; right: -10%;
+      width: 60vw; height: 60vw; border-radius: 50%;
+      background: radial-gradient(circle, rgba(153,153,161,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 900px; }
+    .hero-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem; letter-spacing: 0.12em;
+      color: var(--rosy-granite); margin-bottom: 2rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '//'; color: var(--dim-grey);
+    }
+    .hero-title {
+      font-size: clamp(3rem, 7vw, 7rem);
+      font-weight: 300; line-height: 1.05; letter-spacing: -0.03em;
+      margin-bottom: 2rem;
+    }
+    .hero-title strong { font-weight: 600; display: block; }
+    .hero-title em { font-style: italic; font-weight: 300; color: var(--rosy-granite); }
+    .hero-sub {
+      font-size: 1.1rem; font-weight: 300; line-height: 1.75;
+      color: var(--dim-grey); max-width: 56ch; margin-bottom: 3rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; align-items: center; margin-bottom: 4rem; }
+    .btn-primary {
+      display: inline-block; padding: 0.9rem 2.2rem;
+      background: var(--platinum); color: var(--black);
+      font-size: 0.82rem; font-weight: 500;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-ghost {
+      font-size: 0.78rem; font-weight: 400;
+      color: var(--rosy-granite); text-decoration: none; transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--platinum); }
+
+    /* DASHBOARD PREVIEW */
+    .dashboard-preview {
+      width: 100%; max-width: 900px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.02);
+    }
+    .dash-bar {
+      padding: 0.7rem 1.2rem;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .dash-bar-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.15); }
+    .dash-bar-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem; color: var(--dim-grey); letter-spacing: 0.08em;
+      margin-left: 0.5rem;
+    }
+    .dash-body {
+      display: grid; grid-template-columns: 200px 1fr;
+    }
+    .dash-sidebar {
+      padding: 1.5rem;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .dash-nav-item {
+      padding: 0.6rem 0.75rem; margin-bottom: 0.2rem;
+      font-size: 0.72rem; color: var(--dim-grey);
+      font-family: 'IBM Plex Mono', monospace;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+    .dash-nav-item.active { background: rgba(255,255,255,0.07); color: var(--platinum); }
+    .dash-main { padding: 1.5rem; }
+    .dash-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.5rem; }
+    .dash-card {
+      padding: 1.25rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .dash-card-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--rosy-granite); margin-bottom: 0.5rem;
+    }
+    .dash-card-val { font-size: 1.3rem; font-weight: 300; letter-spacing: -0.01em; }
+    .dash-card-delta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem; color: var(--rosy-granite); margin-top: 0.3rem;
+    }
+    .dash-chart {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 1.25rem; height: 120px;
+      display: flex; align-items: flex-end; gap: 4px;
+    }
+    .bar {
+      flex: 1; background: rgba(153,153,161,0.2);
+      transition: background 0.2s;
+    }
+    .bar:hover { background: rgba(153,153,161,0.4); }
+    .bar.b1 { height: 40%; } .bar.b2 { height: 65%; } .bar.b3 { height: 50%; }
+    .bar.b4 { height: 80%; } .bar.b5 { height: 60%; } .bar.b6 { height: 90%; }
+    .bar.b7 { height: 75%; } .bar.b8 { height: 55%; } .bar.b9 { height: 85%; }
+    .bar.b10 { height: 70%; } .bar.b11 { height: 95%; } .bar.b12 { height: 80%; }
+
+    /* FEATURES */
+    .features { padding: 6rem 4rem; border-top: 1px solid rgba(255,255,255,0.07); }
+    .feat-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 4rem;
+    }
+    .feat-title { font-size: 1.5rem; font-weight: 300; letter-spacing: -0.02em; }
+    .feat-sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem; color: var(--dim-grey); letter-spacing: 0.08em;
+    }
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.06); }
+    .feat-card {
+      background: var(--black); padding: 2.5rem;
+      transition: background 0.3s;
+    }
+    .feat-card:hover { background: rgba(255,255,255,0.025); }
+    .feat-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem; letter-spacing: 0.12em;
+      color: var(--rosy-granite); margin-bottom: 1.25rem;
+    }
+    .feat-name { font-size: 1rem; font-weight: 400; margin-bottom: 0.6rem; }
+    .feat-desc { font-size: 0.82rem; font-weight: 300; color: var(--dim-grey); line-height: 1.75; }
+
+    /* PRICING */
+    .pricing {
+      padding: 6rem 4rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      text-align: center;
+    }
+    .pricing h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .pricing p { color: var(--dim-grey); margin-bottom: 3rem; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.07); text-align: left; }
+    .price-card { background: var(--black); padding: 2.5rem; }
+    .price-card.featured { background: var(--platinum); color: var(--black); }
+    .price-tier {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--rosy-granite); margin-bottom: 1.5rem;
+    }
+    .price-card.featured .price-tier { color: var(--dim-grey); }
+    .price-amt { font-size: 2.5rem; font-weight: 300; letter-spacing: -0.02em; }
+    .price-period { font-size: 0.72rem; color: var(--dim-grey); margin-bottom: 2rem; }
+    .price-card.featured .price-period { color: var(--rosy-granite); }
+    .price-list { list-style: none; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.65rem; }
+    .price-list li {
+      font-size: 0.82rem; font-weight: 300; color: var(--rosy-granite);
+      display: flex; gap: 0.6rem;
+    }
+    .price-card.featured .price-list li { color: var(--dim-grey); }
+    .price-list li::before { content: '✓'; color: var(--platinum); font-weight: 600; }
+    .price-card.featured .price-list li::before { color: var(--black); }
+    .price-btn {
+      display: block; width: 100%; padding: 0.85rem; text-align: center;
+      background: rgba(255,255,255,0.08); color: var(--platinum);
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .price-card.featured .price-btn { background: var(--black); }
+    .price-btn:hover { background: rgba(255,255,255,0.15); }
+    .price-card.featured .price-btn:hover { opacity: 0.85; }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 4rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .foot-logo {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem; letter-spacing: 0.05em;
+    }
+    .foot-copy {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem; color: var(--dim-grey); letter-spacing: 0.06em;
+    }
+    .foot-links { display: flex; gap: 1.5rem; }
+    .foot-links a {
+      font-size: 0.62rem; color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .foot-links a:hover { color: var(--platinum); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Ledger_</div>
+    <ul class="nav-links">
+      <li><a href="#">Features</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Security</a></li>
+      <li><a href="#">API</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="#" class="nav-signin">Sign In</a>
+      <a href="#" class="nav-start">Get Started</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Personal Finance Platform</div>
+      <h1 class="hero-title">
+        Know your money.<br>
+        <strong>Control your future.</strong><br>
+        <em>Effortlessly.</em>
+      </h1>
+      <p class="hero-sub">Ledger connects all your accounts, tracks every transaction, and surfaces the insights that actually matter — so you can make better decisions with your money.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary">Start Free — 30 Days</a>
+        <a href="#" class="btn-ghost">See How It Works →</a>
+      </div>
+      <div class="dashboard-preview">
+        <div class="dash-bar">
+          <div class="dash-bar-dot"></div><div class="dash-bar-dot"></div><div class="dash-bar-dot"></div>
+          <div class="dash-bar-title">ledger.app — Overview</div>
+        </div>
+        <div class="dash-body">
+          <div class="dash-sidebar">
+            <div class="dash-nav-item active">Overview</div>
+            <div class="dash-nav-item">Transactions</div>
+            <div class="dash-nav-item">Budgets</div>
+            <div class="dash-nav-item">Investments</div>
+            <div class="dash-nav-item">Reports</div>
+          </div>
+          <div class="dash-main">
+            <div class="dash-cards">
+              <div class="dash-card">
+                <div class="dash-card-label">Net Worth</div>
+                <div class="dash-card-val">$84,240</div>
+                <div class="dash-card-delta">↑ +$3,120 this month</div>
+              </div>
+              <div class="dash-card">
+                <div class="dash-card-label">Monthly Spend</div>
+                <div class="dash-card-val">$3,418</div>
+                <div class="dash-card-delta">↓ −$240 vs last month</div>
+              </div>
+              <div class="dash-card">
+                <div class="dash-card-label">Savings Rate</div>
+                <div class="dash-card-val">22.4%</div>
+                <div class="dash-card-delta">↑ +2.1% vs goal</div>
+              </div>
+            </div>
+            <div class="dash-chart">
+              <div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div>
+              <div class="bar b4"></div><div class="bar b5"></div><div class="bar b6"></div>
+              <div class="bar b7"></div><div class="bar b8"></div><div class="bar b9"></div>
+              <div class="bar b10"></div><div class="bar b11"></div><div class="bar b12"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feat-header">
+      <h2 class="feat-title">Built for clarity, not complexity.</h2>
+      <span class="feat-sub">// 6 Core Features</span>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-tag">01 / sync</div><h3 class="feat-name">Automatic Account Sync</h3><p class="feat-desc">Connect 12,000+ banks, credit unions, and investment accounts. Transactions update in real-time via bank-grade encryption.</p></div>
+      <div class="feat-card"><div class="feat-tag">02 / intelligence</div><h3 class="feat-name">AI Spending Insights</h3><p class="feat-desc">Ledger learns your habits and surfaces patterns you'd miss — overspending categories, subscription creep, and optimization opportunities.</p></div>
+      <div class="feat-card"><div class="feat-tag">03 / budgets</div><h3 class="feat-name">Flexible Budgeting</h3><p class="feat-desc">Set budgets by category, account, or project. Get alerts before you overspend, never after.</p></div>
+      <div class="feat-card"><div class="feat-tag">04 / investments</div><h3 class="feat-name">Portfolio Tracking</h3><p class="feat-desc">All your investments in one view — stocks, ETFs, crypto, and real estate. Performance, allocation, and rebalancing alerts.</p></div>
+      <div class="feat-card"><div class="feat-tag">05 / reports</div><h3 class="feat-name">Custom Reports</h3><p class="feat-desc">Build any financial report you can imagine. Export to CSV or PDF. Built for both personal and tax filing use.</p></div>
+      <div class="feat-card"><div class="feat-tag">06 / security</div><h3 class="feat-name">Bank-Grade Security</h3><p class="feat-desc">256-bit AES encryption, biometric lock, read-only bank connections. SOC 2 Type II certified. Your data is never sold.</p></div>
+    </div>
+  </section>
+
+  <section class="pricing">
+    <h2>Simple, transparent pricing.</h2>
+    <p>Start free. Upgrade when you're ready.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Free</div>
+        <div class="price-amt">$0</div>
+        <div class="price-period">forever</div>
+        <ul class="price-list">
+          <li>3 account connections</li>
+          <li>90 days of history</li>
+          <li>Basic budgeting</li>
+          <li>Monthly summary</li>
+        </ul>
+        <a href="#" class="price-btn">Get Started</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-tier">Plus — Most Popular</div>
+        <div class="price-amt">$9</div>
+        <div class="price-period">/ month</div>
+        <ul class="price-list">
+          <li>Unlimited accounts</li>
+          <li>Full history</li>
+          <li>AI insights</li>
+          <li>Investment tracking</li>
+          <li>Custom reports</li>
+        </ul>
+        <a href="#" class="price-btn">Start 30-Day Trial</a>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Family</div>
+        <div class="price-amt">$15</div>
+        <div class="price-period">/ month · up to 5 members</div>
+        <ul class="price-list">
+          <li>Everything in Plus</li>
+          <li>Shared family budgets</li>
+          <li>Individual dashboards</li>
+          <li>Priority support</li>
+        </ul>
+        <a href="#" class="price-btn">Start 30-Day Trial</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-logo">Ledger_</div>
+    <div class="foot-copy">© 2026 Ledger Financial Technologies, Inc.</div>
+    <div class="foot-links">
+      <a href="#">Privacy</a><a href="#">Security</a><a href="#">Terms</a><a href="#">Status</a>
+    </div>
+  </footer>
+</body>
+</html>

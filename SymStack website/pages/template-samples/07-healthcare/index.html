@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian Health — Compassionate Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #000000;
+      --dim-grey: #66666e;
+      --rosy-granite: #9999a1;
+      --alabaster: #e6e6e9;
+      --platinum: #f4f4f6;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Source Sans 3', sans-serif; background: var(--platinum); color: var(--black); overflow-x: hidden; }
+
+    .topstrip { background: var(--black); padding: 0.55rem 3rem; display: flex; justify-content: space-between; }
+    .topstrip span { font-size: 0.65rem; letter-spacing: 0.12em; color: var(--rosy-granite); }
+    .emergency { color: var(--platinum); font-weight: 600; }
+
+    nav { background: var(--platinum); padding: 1.25rem 3rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--alabaster); position: sticky; top: 0; z-index: 100; }
+    .logo { display: flex; align-items: center; gap: 0.75rem; }
+    .logo-mark { width: 36px; height: 36px; border: 2px solid var(--black); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .logo-cross { width: 14px; height: 14px; position: relative; }
+    .logo-cross::before, .logo-cross::after { content: ''; position: absolute; background: var(--black); }
+    .logo-cross::before { width: 2px; height: 100%; left: 50%; transform: translateX(-50%); }
+    .logo-cross::after { width: 100%; height: 2px; top: 50%; transform: translateY(-50%); }
+    .logo-text { font-family: 'Nunito', sans-serif; font-size: 1.1rem; font-weight: 700; }
+    .logo-text span { font-weight: 300; font-style: italic; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: 0.8rem; color: var(--dim-grey); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--black); }
+    .nav-appt { font-size: 0.78rem; font-weight: 600; padding: 0.65rem 1.6rem; background: var(--black); color: var(--platinum); text-decoration: none; transition: opacity 0.2s; }
+    .nav-appt:hover { opacity: 0.85; }
+
+    .hero { display: grid; grid-template-columns: 1.2fr 1fr; min-height: 80vh; align-items: center; }
+    .hero-left { padding: 5rem 3rem; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--dim-grey); border: 1px solid var(--alabaster); padding: 0.35rem 0.9rem; border-radius: 2rem; margin-bottom: 2rem; }
+    .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--rosy-granite); }
+    .hero-left h1 { font-family: 'Nunito', sans-serif; font-size: clamp(2.5rem, 4.5vw, 4.2rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+    .hero-left h1 em { font-style: italic; font-weight: 300; }
+    .hero-left p { font-size: 1rem; font-weight: 300; line-height: 1.8; color: var(--dim-grey); max-width: 48ch; margin-bottom: 2.5rem; }
+    .hero-actions { display: flex; gap: 1rem; align-items: center; }
+    .btn-primary { display: inline-block; padding: 0.85rem 2rem; background: var(--black); color: var(--platinum); font-size: 0.82rem; font-weight: 600; text-decoration: none; transition: opacity 0.2s; }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary { display: inline-block; padding: 0.85rem 2rem; border: 1px solid var(--alabaster); color: var(--dim-grey); font-size: 0.82rem; text-decoration: none; transition: all 0.25s; }
+    .btn-secondary:hover { border-color: var(--black); color: var(--black); }
+    .hero-right { background: var(--alabaster); height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 3rem; position: relative; }
+    .hero-right-pattern { position: absolute; inset: 0; background-image: radial-gradient(circle at 2px 2px, rgba(0,0,0,0.06) 1px, transparent 0); background-size: 24px 24px; }
+    .hero-card { position: relative; z-index: 1; background: var(--platinum); padding: 1.75rem; border-left: 3px solid var(--black); }
+    .hero-card h3 { font-family: 'Nunito', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .hero-card p { font-size: 0.82rem; color: var(--dim-grey); line-height: 1.6; }
+    .hero-card-stat { margin-top: 1.25rem; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--rosy-granite); }
+
+    .services { padding: 5rem 3rem; }
+    .sec-header { text-align: center; margin-bottom: 3.5rem; }
+    .sec-eyebrow { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rosy-granite); margin-bottom: 0.75rem; }
+    .sec-title { font-family: 'Nunito', sans-serif; font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 700; letter-spacing: -0.02em; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--alabaster); }
+    .svc-card { background: var(--platinum); padding: 2.5rem; transition: background 0.3s; }
+    .svc-card:hover { background: var(--black); }
+    .svc-card:hover .svc-title, .svc-card:hover .svc-desc { color: var(--platinum); }
+    .svc-card:hover .svc-link { color: var(--rosy-granite); }
+    .svc-icon { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--alabaster); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 1.2rem; }
+    .svc-title { font-family: 'Nunito', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; transition: color 0.3s; }
+    .svc-desc { font-size: 0.85rem; line-height: 1.75; color: var(--dim-grey); margin-bottom: 1.5rem; transition: color 0.3s; }
+    .svc-link { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim-grey); text-decoration: none; transition: color 0.3s; }
+
+    .trust { background: var(--black); color: var(--platinum); display: grid; grid-template-columns: 1fr 1fr; }
+    .trust-left { padding: 5rem 3rem; }
+    .trust-left h2 { font-family: 'Nunito', sans-serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; }
+    .trust-left p { font-size: 0.95rem; font-weight: 300; line-height: 1.8; color: var(--rosy-granite); margin-bottom: 2.5rem; max-width: 42ch; }
+    .trust-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 2rem; }
+    .trust-stat-val { font-family: 'Nunito', sans-serif; font-size: 2.5rem; font-weight: 700; line-height: 1; }
+    .trust-stat-lbl { font-size: 0.72rem; color: var(--rosy-granite); margin-top: 0.3rem; }
+    .trust-right { padding: 5rem 3rem; border-left: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 2rem; }
+    .doctor-card { display: flex; gap: 1.25rem; align-items: center; padding: 1.5rem; background: rgba(255,255,255,0.04); }
+    .doctor-avatar { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,0.1); flex-shrink: 0; border: 1px solid rgba(255,255,255,0.1); }
+    .doctor-name { font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .doctor-spec { font-size: 0.78rem; color: var(--rosy-granite); }
+    .doctor-avail { font-size: 0.7rem; color: var(--dim-grey); margin-top: 0.3rem; }
+
+    .cta { padding: 5rem 3rem; text-align: center; background: var(--alabaster); }
+    .cta h2 { font-family: 'Nunito', sans-serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .cta p { color: var(--dim-grey); margin-bottom: 2.5rem; max-width: 50ch; margin-inline: auto; }
+
+    footer { background: var(--black); color: var(--platinum); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; }
+    .foot-copy { font-size: 0.65rem; color: var(--dim-grey); letter-spacing: 0.08em; }
+    .foot-links { display: flex; gap: 2rem; }
+    .foot-links a { font-size: 0.65rem; color: var(--dim-grey); text-decoration: none; transition: color 0.2s; }
+    .foot-links a:hover { color: var(--platinum); }
+  </style>
+</head>
+<body>
+  <div class="topstrip">
+    <span>Accepting New Patients · 5 Locations in the Metro Area</span>
+    <span class="emergency">Emergency Line: +1 (800) 555-0911</span>
+  </div>
+  <nav>
+    <div class="logo">
+      <div class="logo-mark"><div class="logo-cross"></div></div>
+      <div class="logo-text">Meridian <span>Health</span></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Doctors</a></li>
+      <li><a href="#">Locations</a></li>
+      <li><a href="#">Patient Portal</a></li>
+    </ul>
+    <a href="#" class="nav-appt">Book Appointment</a>
+  </nav>
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Trusted Care Since 1994</div>
+      <h1>Your health,<br><em>in expert hands.</em></h1>
+      <p>Meridian Health connects you with board-certified specialists committed to personalised, evidence-based care — close to home, and always there for you.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary">Book Appointment</a>
+        <a href="#" class="btn-secondary">Find a Doctor</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-pattern"></div>
+      <div class="hero-card">
+        <h3>Next available appointment</h3>
+        <p>Dr. Sarah Chen, MD — Family Medicine · Midtown Clinic</p>
+        <div class="hero-card-stat">Tomorrow at 9:30 AM · In-person or Telehealth</div>
+      </div>
+    </div>
+  </section>
+  <section class="services">
+    <div class="sec-header">
+      <div class="sec-eyebrow">What We Offer</div>
+      <h2 class="sec-title">Comprehensive Care for Every Stage</h2>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card"><div class="svc-icon">♡</div><h3 class="svc-title">Primary Care</h3><p class="svc-desc">Routine physicals, chronic disease management, and preventive care. Your first point of contact for lifelong health.</p><a href="#" class="svc-link">Learn More →</a></div>
+      <div class="svc-card"><div class="svc-icon">⊕</div><h3 class="svc-title">Specialty Medicine</h3><p class="svc-desc">Board-certified specialists in cardiology, orthopedics, neurology, oncology, and 12 more disciplines.</p><a href="#" class="svc-link">Learn More →</a></div>
+      <div class="svc-card"><div class="svc-icon">◎</div><h3 class="svc-title">Telehealth</h3><p class="svc-desc">See a provider from anywhere — same-day virtual appointments available 7 days a week, 7am to 10pm.</p><a href="#" class="svc-link">Learn More →</a></div>
+      <div class="svc-card"><div class="svc-icon">✦</div><h3 class="svc-title">Diagnostic Imaging</h3><p class="svc-desc">On-site MRI, CT, X-ray, and ultrasound with rapid turnaround and radiologist review within 24 hours.</p><a href="#" class="svc-link">Learn More →</a></div>
+      <div class="svc-card"><div class="svc-icon">◇</div><h3 class="svc-title">Mental Wellness</h3><p class="svc-desc">Licensed therapists, psychiatrists, and counsellors available in-person and via telehealth — no referral needed.</p><a href="#" class="svc-link">Learn More →</a></div>
+      <div class="svc-card"><div class="svc-icon">○</div><h3 class="svc-title">Urgent Care</h3><p class="svc-desc">Walk-in urgent care at all 5 locations, open 365 days a year. No appointment necessary.</p><a href="#" class="svc-link">Learn More →</a></div>
+    </div>
+  </section>
+  <section class="trust">
+    <div class="trust-left">
+      <h2>30 years of trust. 150,000 patients served.</h2>
+      <p>We're a physician-led health system built on the belief that great care starts with listening. Our doctors spend time with you — not just your chart.</p>
+      <a href="#" class="btn-primary">Meet Our Doctors</a>
+      <div class="trust-stats">
+        <div><div class="trust-stat-val">98%</div><div class="trust-stat-lbl">Patient Satisfaction</div></div>
+        <div><div class="trust-stat-val">80+</div><div class="trust-stat-lbl">Physicians on Staff</div></div>
+        <div><div class="trust-stat-val">5</div><div class="trust-stat-lbl">Locations</div></div>
+        <div><div class="trust-stat-val">&lt;12min</div><div class="trust-stat-lbl">Avg Wait Time</div></div>
+      </div>
+    </div>
+    <div class="trust-right">
+      <div class="doctor-card"><div class="doctor-avatar"></div><div><div class="doctor-name">Dr. Sarah Chen, MD</div><div class="doctor-spec">Family Medicine · 14 years exp.</div><div class="doctor-avail">Next available: Tomorrow 9:30 AM</div></div></div>
+      <div class="doctor-card"><div class="doctor-avatar"></div><div><div class="doctor-name">Dr. Marcus Webb, MD</div><div class="doctor-spec">Cardiology · 22 years exp.</div><div class="doctor-avail">Next available: Friday 2:00 PM</div></div></div>
+      <div class="doctor-card"><div class="doctor-avatar"></div><div><div class="doctor-name">Dr. Priya Nair, PhD</div><div class="doctor-spec">Clinical Psychology · 10 years exp.</div><div class="doctor-avail">Next available: Today 4:15 PM</div></div></div>
+    </div>
+  </section>
+  <section class="cta">
+    <h2>Ready to prioritise your health?</h2>
+    <p>New patient appointments available this week. Most insurance plans accepted.</p>
+    <a href="#" class="btn-primary">Schedule Your Visit</a>
+  </section>
+  <footer>
+    <div class="foot-copy">© 2026 Meridian Health Group · All rights reserved</div>
+    <div class="foot-links"><a href="#">Privacy</a><a href="#">Accessibility</a><a href="#">Careers</a><a href="#">Contact</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maren Wolff — Creative Director</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #000000;
+      --dim-grey: #66666e;
+      --rosy-granite: #9999a1;
+      --alabaster: #e6e6e9;
+      --platinum: #f4f4f6;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Space Mono', monospace;
+      background: var(--platinum);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+    ::selection { background: var(--black); color: var(--platinum); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.5rem 3rem;
+      background: var(--platinum);
+      border-bottom: 1px solid var(--alabaster);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em;
+    }
+    .logo span { font-style: italic; font-weight: 400; }
+    .nav-right { display: flex; align-items: center; gap: 2.5rem; }
+    .nav-right a {
+      font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-right a:hover { color: var(--black); }
+    .nav-available {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--dim-grey);
+    }
+    .avail-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--dim-grey); animation: pulse 2.5s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    /* HERO */
+    .hero {
+      padding: 14rem 3rem 6rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg-text {
+      position: absolute; top: 6rem; left: -1rem;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(10rem, 22vw, 22rem);
+      font-weight: 900; line-height: 0.85;
+      color: var(--alabaster); user-select: none; pointer-events: none;
+      white-space: nowrap; z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 8vw, 8rem);
+      font-weight: 700; line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      animation: slideIn 0.9s cubic-bezier(.16,1,.3,1) both;
+    }
+    .hero-name em { display: block; font-style: italic; font-weight: 400; }
+    @keyframes slideIn { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+    .hero-role {
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--dim-grey); margin-bottom: 4rem;
+      animation: slideIn 0.9s cubic-bezier(.16,1,.3,1) 0.1s both;
+    }
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 2.5vw, 2rem);
+      font-weight: 400; font-style: italic;
+      color: var(--dim-grey); max-width: 40ch;
+      line-height: 1.4;
+      animation: slideIn 0.9s cubic-bezier(.16,1,.3,1) 0.2s both;
+    }
+    .hero-cta {
+      margin-top: 3rem; display: flex; gap: 1.5rem; align-items: center;
+      animation: slideIn 0.9s cubic-bezier(.16,1,.3,1) 0.3s both;
+    }
+    .btn-solid {
+      display: inline-block; padding: 1rem 2.5rem;
+      background: var(--black); color: var(--platinum);
+      font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+      text-decoration: none; transition: opacity 0.2s;
+      font-family: 'Space Mono', monospace;
+    }
+    .btn-solid:hover { opacity: 0.8; }
+    .btn-link {
+      font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .btn-link:hover { color: var(--black); }
+
+    /* WORK GRID */
+    .work { padding: 5rem 3rem; }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 3rem;
+      border-top: 1px solid var(--alabaster); padding-top: 1.5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 400;
+    }
+    .section-count {
+      font-size: 0.65rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--rosy-granite);
+    }
+    .work-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--alabaster);
+    }
+    .work-card {
+      background: var(--platinum); overflow: hidden; cursor: pointer;
+      transition: background 0.3s;
+    }
+    .work-card:hover { background: var(--black); }
+    .work-card:hover .work-num,
+    .work-card:hover .work-cat,
+    .work-card:hover .work-title { color: var(--platinum); }
+    .work-thumb {
+      aspect-ratio: 4/3;
+      background: var(--alabaster);
+      position: relative; overflow: hidden;
+    }
+    .work-card:hover .work-thumb { background: #111; }
+    .work-thumb::after {
+      content: 'VIEW →';
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; letter-spacing: 0.2em;
+      color: var(--platinum); opacity: 0; transition: opacity 0.3s;
+    }
+    .work-card:hover .work-thumb::after { opacity: 1; }
+    .work-info { padding: 1.5rem; }
+    .work-num {
+      font-size: 0.6rem; letter-spacing: 0.15em;
+      color: var(--rosy-granite); margin-bottom: 0.4rem;
+      transition: color 0.3s;
+    }
+    .work-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem;
+      transition: color 0.3s;
+    }
+    .work-cat {
+      font-size: 0.65rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--dim-grey);
+      transition: color 0.3s;
+    }
+
+    /* ABOUT */
+    .about {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--alabaster);
+    }
+    .about-left {
+      padding: 5rem 3rem;
+      background: var(--black); color: var(--platinum);
+    }
+    .about-left h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 400; font-style: italic; line-height: 1.15;
+      margin-bottom: 2rem; max-width: 18ch;
+    }
+    .about-left p {
+      font-size: 0.85rem; line-height: 1.85;
+      color: var(--rosy-granite); max-width: 38ch;
+    }
+    .about-right { padding: 5rem 3rem; }
+    .about-right h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 400;
+      margin-bottom: 2rem; color: var(--dim-grey);
+    }
+    .skills-list { list-style: none; }
+    .skills-list li {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 0; border-bottom: 1px solid var(--alabaster);
+      font-size: 0.9rem;
+    }
+    .skill-yr { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--rosy-granite); }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 3rem;
+      border-top: 1px solid var(--alabaster);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .foot-left { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--rosy-granite); }
+    .foot-right { display: flex; gap: 2rem; }
+    .foot-right a {
+      font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .foot-right a:hover { color: var(--black); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Maren <span>Wolff</span></div>
+    <div class="nav-right">
+      <a href="#">Work</a>
+      <a href="#">About</a>
+      <a href="#">Process</a>
+      <div class="nav-available">
+        <div class="avail-dot"></div> Available for Projects
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg-text">WORK</div>
+    <div class="hero-content">
+      <div class="hero-role">Creative Director &amp; Brand Strategist</div>
+      <h1 class="hero-name">Design<br><em>with intent.</em></h1>
+      <p class="hero-tagline">
+        Crafting visual identities and digital experiences for brands that believe in the power of beautiful, purposeful design.
+      </p>
+      <div class="hero-cta">
+        <a href="#" class="btn-solid">View Selected Work</a>
+        <a href="#" class="btn-link">Let's Talk →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="work">
+    <div class="section-header">
+      <h2 class="section-title">Selected Projects</h2>
+      <span class="section-count">06 projects</span>
+    </div>
+    <div class="work-grid">
+      <div class="work-card">
+        <div class="work-thumb"></div>
+        <div class="work-info">
+          <div class="work-num">001</div>
+          <div class="work-title">Vela Brand Identity</div>
+          <div class="work-cat">Branding · Strategy</div>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb"></div>
+        <div class="work-info">
+          <div class="work-num">002</div>
+          <div class="work-title">Noir Editorial Campaign</div>
+          <div class="work-cat">Art Direction · Print</div>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb"></div>
+        <div class="work-info">
+          <div class="work-num">003</div>
+          <div class="work-title">Solstice Digital Platform</div>
+          <div class="work-cat">UX/UI · Web Design</div>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb"></div>
+        <div class="work-info">
+          <div class="work-num">004</div>
+          <div class="work-title">Acre Restaurant Identity</div>
+          <div class="work-cat">Branding · Packaging</div>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb"></div>
+        <div class="work-info">
+          <div class="work-num">005</div>
+          <div class="work-title">Kinetic Annual Report</div>
+          <div class="work-cat">Publication · Editorial</div>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb"></div>
+        <div class="work-info">
+          <div class="work-num">006</div>
+          <div class="work-title">Crest Launch Campaign</div>
+          <div class="work-cat">Campaign · Social</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about-left">
+      <h2>Design is a conversation between vision and clarity.</h2>
+      <p>With 12 years shaping brands across fashion, technology, and culture — I bring an editorial eye and strategic mind to every project.</p>
+    </div>
+    <div class="about-right">
+      <h3>Services</h3>
+      <ul class="skills-list">
+        <li>Brand Identity &amp; Strategy <span class="skill-yr">Full Service</span></li>
+        <li>Art Direction <span class="skill-yr">Campaigns</span></li>
+        <li>UX / Product Design <span class="skill-yr">Digital</span></li>
+        <li>Editorial &amp; Print <span class="skill-yr">Publication</span></li>
+        <li>Motion &amp; Interaction <span class="skill-yr">Digital</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-left">© 2026 Maren Wolff Studio</div>
+    <div class="foot-right">
+      <a href="#">Instagram</a>
+      <a href="#">Dribbble</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

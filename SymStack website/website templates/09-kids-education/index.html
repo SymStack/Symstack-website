@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprout Academy — Learning That Grows With Kids</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #000000;
+      --dim-grey: #66666e;
+      --rosy-granite: #9999a1;
+      --alabaster: #e6e6e9;
+      --platinum: #f4f4f6;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--platinum);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--platinum);
+      padding: 1.25rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 2px solid var(--black);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .logo-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--black);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .logo-text {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em;
+    }
+    .logo-text span { color: var(--dim-grey); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 700;
+      color: var(--dim-grey); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--black); }
+    .nav-cta {
+      font-size: 0.85rem; font-weight: 800;
+      padding: 0.65rem 1.6rem;
+      background: var(--black); color: var(--platinum);
+      text-decoration: none; border-radius: 50px;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 3rem 4rem;
+      display: grid; grid-template-columns: 1.1fr 1fr;
+      align-items: center; gap: 4rem;
+      max-width: 1400px; margin: 0 auto;
+    }
+    .hero-label {
+      display: inline-block;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--platinum); background: var(--black);
+      padding: 0.35rem 1rem; border-radius: 50px; margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+    .hero-title .wavy {
+      display: inline-block;
+      text-decoration: underline;
+      text-decoration-style: wavy;
+      text-underline-offset: 6px;
+      text-decoration-color: var(--rosy-granite);
+    }
+    .hero-desc {
+      font-size: 1rem; font-weight: 400; line-height: 1.8;
+      color: var(--dim-grey); max-width: 46ch; margin-bottom: 2rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .btn-big {
+      display: inline-block; padding: 0.9rem 2.2rem;
+      background: var(--black); color: var(--platinum);
+      font-size: 0.9rem; font-weight: 800; border-radius: 50px;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .btn-big:hover { opacity: 0.85; }
+    .btn-ghost {
+      display: inline-block; padding: 0.9rem 2rem;
+      border: 2px solid var(--black); color: var(--black);
+      font-size: 0.9rem; font-weight: 700; border-radius: 50px;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .btn-ghost:hover { background: var(--black); color: var(--platinum); }
+    .hero-trust {
+      margin-top: 2rem;
+      font-size: 0.78rem; font-weight: 600; color: var(--rosy-granite);
+    }
+    .hero-trust strong { color: var(--black); }
+    .hero-right {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .hero-card {
+      background: var(--platinum); border: 2px solid var(--alabaster);
+      border-radius: 16px; padding: 1.75rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .hero-card:hover { border-color: var(--black); transform: translateY(-3px); }
+    .hero-card.featured {
+      grid-column: span 2;
+      background: var(--black); color: var(--platinum);
+      border-color: var(--black);
+    }
+    .card-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .card-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1rem; font-weight: 700; margin-bottom: 0.35rem;
+    }
+    .hero-card.featured .card-title { color: var(--platinum); }
+    .card-desc { font-size: 0.78rem; color: var(--dim-grey); line-height: 1.6; }
+    .hero-card.featured .card-desc { color: var(--rosy-granite); }
+    .card-age {
+      display: inline-block; margin-top: 0.75rem;
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em;
+      background: var(--alabaster); padding: 0.2rem 0.7rem;
+      border-radius: 50px; color: var(--dim-grey);
+    }
+    .hero-card.featured .card-age { background: rgba(255,255,255,0.1); color: var(--rosy-granite); }
+
+    /* COURSES */
+    .courses-section { padding: 5rem 3rem; background: var(--alabaster); }
+    .courses-header { text-align: center; margin-bottom: 3rem; }
+    .courses-eyebrow {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--rosy-granite); margin-bottom: 0.75rem;
+    }
+    .courses-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 800; letter-spacing: -0.02em;
+    }
+    .courses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .course-card {
+      background: var(--platinum); border-radius: 16px; overflow: hidden;
+      border: 2px solid transparent; transition: border-color 0.3s, transform 0.3s;
+    }
+    .course-card:hover { border-color: var(--black); transform: translateY(-4px); }
+    .course-thumb {
+      height: 160px; background: var(--rosy-granite); opacity: 0.15;
+      position: relative;
+    }
+    .course-thumb-bg {
+      position: absolute; inset: 0; background: var(--dim-grey); opacity: 0.3;
+    }
+    .course-tag {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--black); color: var(--platinum);
+      font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.2rem 0.7rem; border-radius: 50px;
+    }
+    .course-body { padding: 1.5rem; }
+    .course-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem;
+    }
+    .course-desc { font-size: 0.82rem; color: var(--dim-grey); line-height: 1.65; margin-bottom: 1rem; }
+    .course-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.72rem; color: var(--rosy-granite); font-weight: 600;
+    }
+    .course-price { font-size: 0.95rem; font-weight: 800; color: var(--black); }
+
+    /* FEATURES */
+    .features { padding: 5rem 3rem; }
+    .feat-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800;
+      text-align: center; margin-bottom: 3rem; letter-spacing: -0.01em;
+    }
+    .feat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    .feat-item { text-align: center; padding: 2rem 1.5rem; }
+    .feat-emoji { font-size: 2.5rem; margin-bottom: 1rem; }
+    .feat-name { font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .feat-desc { font-size: 0.8rem; color: var(--dim-grey); line-height: 1.65; }
+
+    /* CTA */
+    .cta {
+      margin: 3rem; background: var(--black); color: var(--platinum);
+      border-radius: 24px; padding: 5rem 3rem; text-align: center;
+    }
+    .cta h2 {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800;
+      margin-bottom: 1rem; letter-spacing: -0.02em;
+    }
+    .cta p { color: var(--rosy-granite); margin-bottom: 2.5rem; font-size: 1rem; }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 3rem;
+      border-top: 2px solid var(--alabaster);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .foot-copy { font-size: 0.72rem; color: var(--rosy-granite); font-weight: 600; }
+    .foot-links { display: flex; gap: 1.5rem; }
+    .foot-links a {
+      font-size: 0.72rem; font-weight: 700; color: var(--dim-grey);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .foot-links a:hover { color: var(--black); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">
+      <div class="logo-icon">🌱</div>
+      <div class="logo-text">Sprout <span>Academy</span></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">Courses</a></li>
+      <li><a href="#">Ages &amp; Stages</a></li>
+      <li><a href="#">For Schools</a></li>
+      <li><a href="#">Parents</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Start Free Trial</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-label">★ Loved by 200,000+ Families</div>
+      <h1 class="hero-title">Learning that <span class="wavy">actually</span> sticks.</h1>
+      <p class="hero-desc">Sprout Academy makes learning joyful — with interactive courses designed by educators and built for curious kids ages 4–14.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-big">Start Free — 7 Days</a>
+        <a href="#" class="btn-ghost">Browse Courses</a>
+      </div>
+      <p class="hero-trust"><strong>No credit card required.</strong> Cancel anytime.</p>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card featured">
+        <div class="card-icon">🚀</div>
+        <div class="card-title">Summer Science Blast</div>
+        <div class="card-desc">60 hands-on experiments. No lab needed — just household items and big curiosity.</div>
+        <div class="card-age">Ages 6–10</div>
+      </div>
+      <div class="hero-card">
+        <div class="card-icon">📐</div>
+        <div class="card-title">Math Mastery</div>
+        <div class="card-desc">Foundations to fractions. Adaptive pacing.</div>
+        <div class="card-age">Ages 5–12</div>
+      </div>
+      <div class="hero-card">
+        <div class="card-icon">📖</div>
+        <div class="card-title">Reading &amp; Writing</div>
+        <div class="card-desc">Phonics to creative storytelling, step by step.</div>
+        <div class="card-age">Ages 4–10</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="courses-section">
+    <div class="courses-header">
+      <div class="courses-eyebrow">Most Popular</div>
+      <h2 class="courses-title">Kids Are Loving These Right Now</h2>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-thumb">
+          <div class="course-thumb-bg"></div>
+          <div class="course-tag">Science</div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">How Things Work: Physics for Kids</div>
+          <div class="course-desc">Gravity, magnets, light, and sound — explored through play and wonder.</div>
+          <div class="course-meta">
+            <span>24 lessons · Ages 7–11</span>
+            <span class="course-price">$29</span>
+          </div>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-thumb">
+          <div class="course-thumb-bg"></div>
+          <div class="course-tag">Coding</div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Build Your First Video Game</div>
+          <div class="course-desc">Scratch-based game building — no experience needed. Total beginner-friendly.</div>
+          <div class="course-meta">
+            <span>18 lessons · Ages 8–14</span>
+            <span class="course-price">$39</span>
+          </div>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-thumb">
+          <div class="course-thumb-bg"></div>
+          <div class="course-tag">Arts</div>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Drawing Everything: Basics to Illustration</div>
+          <div class="course-desc">From shapes to full scenes. Builds confidence and creative thinking.</div>
+          <div class="course-meta">
+            <span>30 lessons · Ages 5–12</span>
+            <span class="course-price">$24</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2 class="feat-title">Why Families Choose Sprout</h2>
+    <div class="feat-grid">
+      <div class="feat-item">
+        <div class="feat-emoji">🧠</div>
+        <div class="feat-name">Expert-Designed</div>
+        <div class="feat-desc">Every course built by certified educators and child development specialists.</div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-emoji">🎮</div>
+        <div class="feat-name">Truly Interactive</div>
+        <div class="feat-desc">Quizzes, games, and projects — not just videos. Kids stay engaged.</div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-emoji">📊</div>
+        <div class="feat-name">Progress Tracking</div>
+        <div class="feat-desc">Parents get weekly reports. See exactly what your child is learning.</div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-emoji">🔒</div>
+        <div class="feat-name">Safe &amp; Ad-Free</div>
+        <div class="feat-desc">No ads. No data harvesting. COPPA compliant and child-safe by design.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Give your child a head start.</h2>
+    <p>First 7 days are completely free. No credit card needed.</p>
+    <a href="#" class="nav-cta" style="font-size:1rem;padding:1rem 2.5rem">Get Started Free →</a>
+  </section>
+
+  <footer>
+    <div class="foot-copy">© 2026 Sprout Academy, Inc. · Making learning joyful.</div>
+    <div class="foot-links">
+      <a href="#">Privacy</a><a href="#">For Schools</a><a href="#">Blog</a><a href="#">Support</a>
+    </div>
+  </footer>
+</body>
+</html>
